@@ -1,0 +1,491 @@
+<template>
+    <template lwc:if={showMissionControl}>
+        <div class="mission-control-console">
+            <!-- Header -->
+            <div class="console-header">
+                <h1 class="console-title">Mission Control Console</h1>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-container">
+                <div class="tab-list">
+                    <button class={launchPadClass} onclick={handleLaunchPadClick}>
+                        Launch Pad
+                    </button>
+                    <button class={progressPadClass} onclick={handleProgressPadClick}>
+                        Progress Pad
+                    </button>
+                    <button class={managementPadClass} onclick={handleManagementPadClick}>
+                        Management Pad
+                    </button>
+                    <button class={controlPadClass} onclick={handleControlPadClick}>
+                        Control Pad
+                    </button>
+                </div>
+            </div>
+
+            <!-- Launch Pad Content -->
+            <div if:true={isLaunchPadActive} class="content-area">
+
+                <!-- First Row -->
+                <div class="card-row">
+                    <!-- New Project Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container purple-bg">
+                                        <lightning-icon icon-name="utility:paste" alternative-text="Project"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Project</h2>
+                                        <p class="card-description">
+                                            Create a new project with milestones and ownership
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Project" title="New Project"
+                                    onclick={handleNewProject}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clone Project Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container purple-bg">
+                                        <lightning-icon icon-name="utility:copy" alternative-text="Clone" size="small"
+                                            variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">Clone Project</h2>
+                                        <p class="card-description">
+                                            Launch a standardized project from a template
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="search-area">
+                                    <div class="search-input-wrapper">
+                                        <lightning-icon icon-name="utility:search" alternative-text="Search"
+                                            size="x-small" class="search-icon-inline">
+                                        </lightning-icon>
+                                        <input type="text" placeholder="Select a project template…."
+                                            class="search-input-field" value={searchText}
+                                            onchange={handleSearchChange} />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="Clone Project" title="Clone Project"
+                                    onclick={handleCloneProject}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Program Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container pink-bg">
+                                        <lightning-icon icon-name="utility:collection_variable"
+                                            alternative-text="Program" size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Program</h2>
+                                        <p class="card-description">
+                                            Create a new Program and build out the Requirements that will be delivered
+                                            through related Projects
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Program" title="New Program"
+                                    onclick={handleNewProgram}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second Row -->
+                <div class="card-row">
+                    <!-- New Role Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container coral-bg">
+                                        <lightning-icon icon-name="utility:user" alternative-text="Role" size="small"
+                                            variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Role</h2>
+                                        <p class="card-description">
+                                            Add a new project resource to Mission Control so they can be assigned on to
+                                            projects
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Role" title="New Role"
+                                    onclick={handleNewRole}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Team Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container teal-bg">
+                                        <lightning-icon icon-name="utility:groups" alternative-text="Team" size="small"
+                                            variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Team</h2>
+                                        <p class="card-description">
+                                            Create a new Team so you're able to assign your project resources into
+                                            relevant groups
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Team" title="New Team"
+                                    onclick={handleNewTeam}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Skill Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container blue-bg">
+                                        <lightning-icon icon-name="utility:education" alternative-text="Skill"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Skill</h2>
+                                        <p class="card-description">
+                                            Create a new Skill and assign it your team members to maintain a skills
+                                            profile for each person
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Skill" title="New Skill"
+                                    onclick={handleNewSkill}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Third Row - NEW CARDS -->
+                <div class="card-row">
+                    <!-- New Holiday Allowance Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container green-bg">
+                                        <lightning-icon icon-name="utility:daterange" alternative-text="Holiday Allowance"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Holiday Allowance</h2>
+                                        <p class="card-description">
+                                            Add a new Holiday Allowance for a Role to record Holidays against
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Holiday Allowance" 
+                                    title="New Holiday Allowance" onclick={handleNewHolidayAllowance}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Holiday Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container orange-bg">
+                                        <lightning-icon icon-name="utility:event" alternative-text="Holiday"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Holiday</h2>
+                                        <p class="card-description">
+                                            Add a new holiday against an individual project resource or assign to entire team(s)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Holiday" title="New Holiday"
+                                    onclick={handleNewHoliday}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Risk Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container cyan-bg">
+                                        <lightning-icon icon-name="utility:warning" alternative-text="Risk"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Risk</h2>
+                                        <p class="card-description">
+                                            Create a new Risk into the Risk Log for a particular Project
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Risk" title="New Risk"
+                                    onclick={handleNewRisk}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fourth Row - NEW CARDS -->
+                <div class="card-row">
+                    <!-- New Tax Rate Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container amber-bg">
+                                        <lightning-icon icon-name="utility:currency" alternative-text="Tax Rate"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Tax Rate</h2>
+                                        <p class="card-description">
+                                            Add a new Tax Rate to the system that can be used on Projects when generating Billing Events
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Tax Rate" title="New Tax Rate"
+                                    onclick={handleNewTaxRate}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Billing Event Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container yellow-bg">
+                                        <lightning-icon icon-name="utility:text_template" alternative-text="Billing Event"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Billing Event</h2>
+                                        <p class="card-description">
+                                            Create a new Billing Event record (Invoice or Credit Note) for a Project
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Billing Event" title="New Billing Event"
+                                    onclick={handleNewBillingEvent}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Meeting Manager Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container salmon-bg">
+                                        <lightning-icon icon-name="utility:video" alternative-text="Meeting Manager"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Meeting Manager</h2>
+                                        <p class="card-description">
+                                            Build out your Meetings, Agendas, Attendees, Tasks and Log Time within the Meeting Manager
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Meeting Manager" 
+                                    title="New Meeting Manager" onclick={handleNewMeetingManager}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fifth Row - NEW CARDS -->
+                <div class="card-row">
+                    <!-- New Retrospective Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container mint-bg">
+                                        <lightning-icon icon-name="utility:chart" alternative-text="Retrospective"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Retrospective</h2>
+                                        <p class="card-description">
+                                            Add a new Retrospective against a Project to enable you to record your Learnings
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Retrospective" 
+                                    title="New Retrospective" onclick={handleNewRetrospective}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Purchase Order Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container emerald-bg">
+                                        <lightning-icon icon-name="utility:bundle_config" alternative-text="Purchase Order"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Purchase Order</h2>
+                                        <p class="card-description">
+                                            Add a new Purchase Order to a Project to track commitments to suppliers or sub-contractors
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Purchase Order" 
+                                    title="New Purchase Order" onclick={handleNewPurchaseOrder}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Rate Card -->
+                    <div class="card-column">
+                        <div class="project-card">
+                            <div class="card-body">
+                                <div class="card-header-section">
+                                    <span class="icon-container rose-bg">
+                                        <lightning-icon icon-name="utility:record" alternative-text="Rate Card"
+                                            size="small" variant="inverse">
+                                        </lightning-icon>
+                                    </span>
+                                    <div class="card-info">
+                                        <h2 class="card-title">New Rate Card</h2>
+                                        <p class="card-description">
+                                            Create a Rate Card for an account to define the billing and cost rates that will be used on Rate Card Projects
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <lightning-button variant="brand" label="New Rate Card" 
+                                    title="New Rate Card" onclick={handleNewRateCard}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Other Tab Content Placeholders -->
+            <div if:true={isProgressPadActive} class="content-area">
+                <c-progress-pad></c-progress-pad>
+            </div>
+
+            <div if:true={isManagementPadActive} class="content-area">
+                <c-management-pad></c-management-pad>
+            </div>
+
+        </div>
+    </template>
+    <!-- END OF showMissionControl BLOCK -->
+
+    <!--  All the UI of launch pad modal starts from here -->
+    <template lwc:if={newProjectModal}>
+        <c-new-project-modal onmycustomevent={handleCustomEvent}></c-new-project-modal>
+    </template>
+
+    <!-- Program modal -->
+    <c-new-program-modal onsave={handleProgramSave} onsaveandnew={handleProgramSaveAndNew}>
+    </c-new-program-modal>
+
+    <!-- New role page -->
+    <template lwc:if={showNewRolePage}>
+        <c-new-role-page onsave={handleRoleSave} onsaveandnew={handleRoleSaveAndNew}
+            oncancel={handleRoleCancel}></c-new-role-page>
+    </template>
+
+    <!-- New Team Modal -->
+    <template lwc:if={showNewTeamModal}>
+        <c-new-team-modal onsave={handleTeamSave} onsaveandnew={handleTeamSaveAndNew}
+            oncancel={handleTeamCancel}></c-new-team-modal>
+    </template>
+
+    <!-- New Skill Modal -->
+    <template lwc:if={showNewSkillModal}>
+        <c-new-skill-modal onsave={handleSkillSave} onsaveandnew={handleSkillSaveAndNew}
+            oncancel={handleSkillCancel}></c-new-skill-modal>
+    </template>
+
+</template>

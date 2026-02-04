@@ -1,0 +1,128 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal Header -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={handleCancel}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" size="small"
+                        variant="inverse"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">New Team</h2>
+            </header>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div class="slds-text-align_right slds-m-bottom_small">
+                    <span class="slds-text-color_error">*</span>
+                    <span class="slds-text-body_small"> = Required Information</span>
+                </div>
+
+                <!-- Information Section -->
+                <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate slds-p-horizontal_small" title="Information">Information</span>
+                    </h3>
+                    <div class="slds-section__content">
+                        <div class="slds-form slds-p-around_small">
+                            <!-- First Row: Team Name and Owner -->
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <!-- Team Name -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="team-name">
+                                            <abbr class="slds-required" title="required">*</abbr>
+                                            Team Name
+                                        </label>
+                                        <div class="slds-form-element__control">
+                                            <input type="text" id="team-name" class={teamNameInputClass} placeholder=""
+                                                value={teamName} onchange={handleTeamNameChange}
+                                                onblur={handleTeamNameBlur} />
+                                        </div>
+                                        <template lwc:if={showTeamNameError}>
+                                            <div class="slds-form-element__help" id="team-name-error">
+                                                Complete this field.
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <!-- Owner -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="owner">Owner</label>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-pill_container">
+                                                <span class="slds-pill">
+                                                    <span class="slds-pill__label">
+                                                        <lightning-icon icon-name="standard:user" size="x-small"
+                                                            class="slds-m-right_xx-small">
+                                                        </lightning-icon>
+                                                        {ownerName}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Second Row: Notes -->
+                            <div class="slds-grid slds-gutters slds-wrap slds-m-top_small">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="notes">Notes</label>
+                                        <div class="slds-form-element__control">
+                                            <textarea id="notes" class="slds-textarea" placeholder="" value={notes}
+                                                onchange={handleNotesChange}></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Third Row: Active Checkbox -->
+                            <div class="slds-grid slds-gutters slds-wrap slds-m-top_small">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-form-element">
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-checkbox">
+                                                <input type="checkbox" id="active-checkbox" checked={isActive}
+                                                    onchange={handleActiveChange} />
+                                                <label class="slds-checkbox__label" for="active-checkbox">
+                                                    <span class="slds-checkbox_faux"></span>
+                                                    <span class="slds-form-element__label">Active</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={handleCancel} disabled={isSaving}>
+                    Cancel
+                </button>
+                <button class="slds-button slds-button_neutral" onclick={handleSaveAndNew} disabled={isSaving}>
+                    <template lwc:if={isSaving}>
+                        <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                    </template>
+                    Save & New
+                </button>
+                <button class="slds-button slds-button_brand" onclick={handleSave} disabled={isSaving}>
+                    <template lwc:if={isSaving}>
+                        <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                    </template>
+                    Save
+                </button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

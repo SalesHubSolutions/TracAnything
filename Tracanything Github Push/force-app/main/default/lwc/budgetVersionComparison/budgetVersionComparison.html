@@ -1,0 +1,151 @@
+<!-- budgetVersionComparison.html -->
+<template>
+    <lightning-card title="Version Management & Comparison" icon-name="standard:branch_merge">
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+            
+            <!-- Version Comparison Section -->
+            <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">Compare Versions</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-combobox
+                            name="sourceVersion"
+                            label="Source Version"
+                            value={selectedSourceVersion}
+                            placeholder="Select source version"
+                            options={versionOptions}
+                            onchange={handleVersionSelection}
+                            data-type="source">
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-combobox
+                            name="targetVersion"
+                            label="Target Version"
+                            value={selectedTargetVersion}
+                            placeholder="Select target version"
+                            options={versionOptions}
+                            onchange={handleVersionSelection}
+                            data-type="target">
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3 slds-align-bottom">
+                        <lightning-button 
+                            label="Compare" 
+                            variant="brand"
+                            onclick={handleCompare}
+                            class="slds-m-top_large">
+                        </lightning-button>
+                    </div>
+                </div>
+                
+                <!-- Comparison Results -->
+                <template if:true={hasComparison}>
+                    <div class="slds-m-top_medium">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-box">
+                                    <div class="slds-text-heading_small">Total Variance</div>
+                                    <div class={varianceColor}>
+                                        <lightning-formatted-number 
+                                            value={comparisonResult.totalVariance}
+                                            format-style="currency"
+                                            currency-code="USD"
+                                            class="slds-text-heading_large">
+                                        </lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-box">
+                                    <div class="slds-text-heading_small">Variance Percentage</div>
+                                    <div class={varianceColor}>
+                                        <lightning-formatted-number 
+                                            value={comparisonResult.variancePercentage}
+                                            format-style="percent"
+                                            minimum-fraction-digits="2"
+                                            class="slds-text-heading_large">
+                                        </lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Detailed Variance Table -->
+                        <div class="slds-m-top_medium">
+                            <h4 class="slds-text-heading_small slds-m-bottom_small">
+                                Line-Level Variances
+                            </h4>
+                            <lightning-datatable
+                                class="slds-text-align_center"
+                                key-field="id"
+                                data={comparisonResult.lineVariances}
+                                columns={varianceColumns}
+                                hide-checkbox-column>
+                            </lightning-datatable>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            
+            <!-- All Versions Table -->
+            <div class="slds-m-top_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">All Budget Versions</h3>
+                <lightning-datatable
+                    key-field="Id"
+                    data={versions}
+                    columns={versionColumns}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+        </div>
+    </lightning-card>
+    
+    <!-- Clone Version Modal -->
+    <template if:true={showCloneModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            onclick={handleCloseCloneModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">Clone Budget Version</h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-input
+                        label="New Version Name"
+                        value={newVersionName}
+                        onchange={handleVersionNameChange}
+                        required>
+                    </lightning-input>
+                    
+                    <div class="slds-m-top_small">
+                        <p class="slds-text-body_small">
+                            This will create a new version with all budget lines and drivers 
+                            copied from the selected version.
+                        </p>
+                    </div>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    <lightning-button 
+                        label="Cancel" 
+                        onclick={handleCloseCloneModal}>
+                    </lightning-button>
+                    <lightning-button 
+                        label="Clone Version" 
+                        variant="brand"
+                        onclick={handleCloneVersion}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

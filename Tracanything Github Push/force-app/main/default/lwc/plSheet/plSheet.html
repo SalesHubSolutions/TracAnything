@@ -1,0 +1,343 @@
+<!--
+ * P&L Sheet Component Template
+ * Matches Excel Sample P&L layout exactly
+-->
+<template>
+    <div class="pl-sheet-container">
+        <!-- Header -->
+        <div class="pl-header slds-card">
+            <div class="slds-grid slds-grid_align-spread slds-p-around_medium">
+                <div class="slds-col">
+                    <h1 class="slds-text-heading_large">{summaryData.organizationName}</h1>
+                    <h2 class="slds-text-heading_medium">P&L SUMMARY</h2>
+                </div>
+                <div class="slds-col slds-no-flex">
+                    <lightning-button-group>
+                        <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                        </lightning-button>
+                        <lightning-button label="Export to Excel" icon-name="utility:download" onclick={handleExport}>
+                        </lightning-button>
+                        <lightning-button label={editModeLabel} icon-name="utility:edit" onclick={handleEditMode}>
+                        </lightning-button>
+
+
+
+                    </lightning-button-group>
+                </div>
+            </div>
+
+            <!-- Scenario Selector -->
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <lightning-combobox name="scenario" label="Select Scenario" value={selectedScenarioId}
+                    placeholder="Choose a scenario" options={scenarioOptions} onchange={handleScenarioChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative" style="height: 300px;">
+                <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <!-- SUMMARY SECTION (Top of Excel) -->
+            <div class="pl-summary-section slds-card slds-m-top_medium">
+                <div class="slds-card__header slds-grid">
+                    <h2 class="slds-text-heading_medium">Summary</h2>
+                </div>
+                <div class="slds-card__body slds-p-around_medium">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered summary-table">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col" class="metric-column"></th>
+                                <th scope="col" class="amount-column">ACTUAL<br />2023</th>
+                                <th scope="col" class="amount-column">ACTUAL<br />2024</th>
+                                <th scope="col" class="amount-column">BUDGET<br />2025</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="summary-row">
+                                <td class="metric-label"><strong>Total Units</strong></td>
+                                <td class="amount-cell">{summaryData.totalUnits.actual2023}</td>
+                                <td class="amount-cell">{summaryData.totalUnits.actual2024}</td>
+                                <td class="amount-cell">{summaryData.totalUnits.budget2025}</td>
+                            </tr>
+                            <tr class="empty-row">
+                                <td colspan="4"></td>
+                            </tr>
+                            <tr class="summary-row highlight-revenue">
+                                <td class="metric-label"><strong>Total Revenue</strong></td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalRevenue.actual2023}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalRevenue.actual2024}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalRevenue.budget2025}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                            <tr class="summary-row">
+                                <td class="metric-label"><strong>Total Cost of Sale</strong></td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalCOS.actual2023}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalCOS.actual2024}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalCOS.budget2025}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                            <tr class="summary-row highlight-gp">
+                                <td class="metric-label"><strong>Gross Profit</strong></td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.grossProfit.actual2023}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.grossProfit.actual2024}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.grossProfit.budget2025}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                            <tr class="summary-row">
+                                <td class="metric-label"><strong>Total Expense</strong></td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalExpense.actual2023}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalExpense.actual2024}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.totalExpense.budget2025}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                            <tr class="summary-row highlight-np">
+                                <td class="metric-label"><strong>Net Profit</strong></td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.netProfit.actual2023}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.netProfit.actual2024}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.netProfit.budget2025}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                            <tr class="summary-row">
+                                <td class="metric-label">Depreciation</td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.depreciation.actual2023}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.depreciation.actual2024}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.depreciation.budget2025}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                            <tr class="summary-row">
+                                <td class="metric-label">Employment Expense</td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.employmentExpense.actual2023}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.employmentExpense.actual2024}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                                <td class="amount-cell">
+                                    <lightning-formatted-number value={summaryData.employmentExpense.budget2025}
+                                        format-style="currency" currency-code="USD">
+                                    </lightning-formatted-number>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DRIVERS SECTION (Rows 18-30 in Excel) -->
+            <div class="pl-drivers-section slds-card slds-m-top_medium">
+                <div class="slds-card__header slds-grid">
+                    <h2 class="slds-text-heading_medium">Drivers</h2>
+                </div>
+                <div class="slds-card__body slds-p-around_medium">
+                    <div class="drivers-table-container">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered drivers-table">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Drivers</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col" class="amount-column">Rate per unit</th>
+                                    <th scope="col" class="amount-column">Quantity</th>
+                                    <th scope="col" class="amount-column">Total Amount</th>
+                                    <th scope="col">GL Account</th>
+                                    <th scope="col">GLAV3</th>
+                                    <template if:true={editMode}>
+                                        <th scope="col">Actions</th>
+                                    </template>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={driverData} for:item="driver">
+                                    <tr key={driver.id} class="driver-row">
+                                        <td>{driver.driverName}</td>
+                                        <td>
+                                            <lightning-badge label={driver.driverType}></lightning-badge>
+                                        </td>
+                                        <td class="amount-cell">
+                                            <template if:true={editMode}>
+                                                <lightning-input type="number" value={driver.ratePerUnit}
+                                                    data-driver-id={driver.id} data-field="ratePerUnit"
+                                                    onchange={handleDriverEdit} formatter="currency"
+                                                    variant="label-hidden">
+                                                </lightning-input>
+                                            </template>
+                                            <template if:false={editMode}>
+                                                <lightning-formatted-number value={driver.ratePerUnit}
+                                                    format-style="currency" currency-code="USD">
+                                                </lightning-formatted-number>
+                                            </template>
+                                        </td>
+                                        <td class="amount-cell">
+                                            <template if:true={editMode}>
+                                                <lightning-input type="number" value={driver.quantity}
+                                                    data-driver-id={driver.id} data-field="quantity"
+                                                    onchange={handleDriverEdit} variant="label-hidden">
+                                                </lightning-input>
+                                            </template>
+                                            <template if:false={editMode}>
+                                                {driver.quantity}
+                                            </template>
+                                        </td>
+                                        <td class="amount-cell total-amount">
+                                            <lightning-formatted-number value={driver.totalAmount}
+                                                format-style="currency" currency-code="USD">
+                                            </lightning-formatted-number>
+                                        </td>
+                                        <td>{driver.glAccount}</td>
+                                        <td>{driver.glav3}</td>
+                                        <template if:true={editMode}>
+                                            <td>
+                                                <lightning-button label="Save" variant="brand"
+                                                    data-driver-id={driver.id} onclick={handleDriverSave}>
+                                                </lightning-button>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETAILED P&L SECTION (Rows 32+ in Excel) -->
+            <div class="pl-detail-section slds-card slds-m-top_medium">
+                <div class="slds-card__header slds-grid">
+                    <h2 class="slds-text-heading_medium">Detailed P&L</h2>
+                </div>
+                <div class="slds-card__body slds-p-around_medium">
+                    <div class="detail-table-container">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered detail-table">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col" class="account-column">P&L Category</th>
+                                    <th scope="col" class="amount-column">2023 Actual</th>
+                                    <th scope="col" class="amount-column">2024 Actual</th>
+                                    <th scope="col" class="amount-column">2025 Budget</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={plDetailData} for:item="row">
+                                    <tr key={row.id} data-row-id={row.id} data-type={row.type} data-level={row.level}
+                                        data-has-children={row.hasChildren} data-is-expanded={row.isExpanded}
+                                        onclick={handleRowToggle}>
+                                        <td class="account-cell">
+                                            <div class={row.type}>
+                                                <template if:true={row.hasChildren}>
+                                                    <lightning-icon icon-name={row.chevronIcon} size="x-small"
+                                                        class="chevron-icon">
+                                                    </lightning-icon>
+                                                </template>
+                                                <span class="row-name">{row.name}</span>
+                                                <template if:true={row.glav3}>
+                                                    <span class="glav3-badge">
+                                                        <lightning-badge label={row.glav3}></lightning-badge>
+                                                    </span>
+                                                </template>
+                                            </div>
+                                        </td>
+                                        <td class="amount-cell">
+                                            <template if:true={row.actual2023}>
+                                                <lightning-formatted-number value={row.actual2023}
+                                                    format-style="currency" currency-code="USD">
+                                                </lightning-formatted-number>
+                                            </template>
+                                        </td>
+                                        <td class="amount-cell">
+                                            <template if:true={row.actual2024}>
+                                                <lightning-formatted-number value={row.actual2024}
+                                                    format-style="currency" currency-code="USD">
+                                                </lightning-formatted-number>
+                                            </template>
+                                        </td>
+                                        <td class="amount-cell">
+                                            <template if:true={row.budget2025}>
+                                                <lightning-formatted-number value={row.budget2025}
+                                                    format-style="currency" currency-code="USD">
+                                                </lightning-formatted-number>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

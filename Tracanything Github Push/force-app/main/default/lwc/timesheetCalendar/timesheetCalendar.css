@@ -1,0 +1,4 @@
+.overtime-input input {
+    color: red; /* Change the text color to red */
+    font-weight: bold; /* Make it bold for better visibility (optional) */
+}

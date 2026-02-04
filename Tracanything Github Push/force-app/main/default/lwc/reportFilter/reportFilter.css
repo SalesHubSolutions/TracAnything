@@ -1,0 +1,120 @@
+.report-table-container {
+    border: 1px solid #dddbda;
+    border-radius: 4px;
+    padding: 1rem;
+    background-color: #ffffff;
+}
+
+.table-title {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: #080707;
+}
+
+.slds-scrollable_x {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Color coding for Actual vs Forecast */
+.slds-text-color_error {
+    color: #c23934 !important;
+    font-weight: 600;
+}
+
+.slds-text-color_success {
+    color: #027e46 !important;
+    font-weight: 600;
+}
+
+.slds-text-title_bold {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Total row styling */
+lightning-datatable tbody tr:last-child {
+    background-color: #f3f3f3;
+    border-top: 2px solid #080707;
+}
+
+/* Color coding for amounts */
+.amount-negative {
+    color: #c23934 !important;
+    font-weight: 500;
+}
+
+.amount-positive {
+    color: #027e46 !important;
+    font-weight: 500;
+}
+
+/* Grand Total Row Styling */
+.grand-total-cell {
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    background-color: #f3f2f2 !important;
+    border-top: 2px solid #333 !important;
+}
+
+/* Report table styling */
+.report-table-container {
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+}
+
+/* Custom datatable styling */
+.custom-datatable {
+    font-size: 0.875rem;
+}
+
+/* Make the table more compact */
+.custom-datatable lightning-primitive-cell-factory {
+    padding: 0.25rem 0.5rem;
+}
+
+/* Header styling */
+.custom-datatable th {
+    background-color: #f3f2f2;
+    font-weight: 700;
+    border-bottom: 2px solid #dddbda;
+}
+
+/* Alternating row colors */
+.custom-datatable tbody tr:nth-child(even) {
+    background-color: #fafaf9;
+}
+
+/* Bold text for totals */
+.slds-text-title_bold {
+    font-weight: 700;
+}
+
+/* Scrollable table container */
+.slds-scrollable_x {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+    .custom-datatable {
+        font-size: 0.75rem;
+    }
+}
+
+/* Actual columns */
+:host ::part(column-header)[title*="(Actual)"] {
+    background-color: #fbe8e7;
+    color: #c23934;
+    font-weight: 700;
+}
+
+/* Forecast columns */
+:host ::part(column-header)[title*="(Forecast)"] {
+    background-color: #e8f5e9;
+    color: #027e46;
+    font-weight: 700;
+}

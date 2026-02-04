@@ -1,0 +1,453 @@
+/**
+ * P&L Sheet Component CSS
+ * Matches Excel Sample P&L styling
+ */
+
+/* Container */
+.pl-sheet-container {
+    background-color: #f3f3f3;
+    padding: 1rem;
+    min-height: 100vh;
+}
+
+/* Header */
+.pl-header {
+    background-color: #ffffff;
+    border-radius: 4px;
+}
+
+.pl-header h1 {
+    color: #032d60;
+    margin-bottom: 0.25rem;
+}
+
+.pl-header h2 {
+    color: #54698d;
+}
+
+/* Tables General */
+.slds-table {
+    font-size: 13px;
+}
+
+.slds-table thead th {
+    background-color: #032d60;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    padding: 0.75rem 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.slds-table tbody td {
+    padding: 0.5rem;
+    vertical-align: middle;
+}
+
+.amount-column {
+    width: 150px;
+    text-align: right !important;
+}
+
+.metric-column {
+    width: 300px;
+}
+
+.account-column {
+    width: 400px;
+}
+
+.amount-cell {
+    text-align: right !important;
+    font-family: 'Courier New', monospace;
+    font-weight: 500;
+}
+
+/* Summary Table */
+.summary-table {
+    width: 100%;
+}
+
+.summary-table .metric-label {
+    font-weight: 600;
+    padding-left: 1rem;
+}
+
+.summary-row {
+    background-color: #ffffff;
+}
+
+.empty-row {
+    height: 10px;
+    background-color: #f8f8f8;
+}
+
+.highlight-revenue {
+    background-color: #e8f4ea !important;
+    font-weight: bold;
+}
+
+.highlight-gp {
+    background-color: #e3f2fd !important;
+    font-weight: bold;
+}
+
+.highlight-np {
+    background-color: #fff9e6 !important;
+    font-weight: bold;
+}
+
+/* Drivers Table */
+.drivers-table-container {
+    max-height: 500px;
+    overflow-y: auto;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+}
+
+.drivers-table {
+    width: 100%;
+}
+
+.driver-row {
+    background-color: #ffffff;
+}
+
+.driver-row:hover {
+    background-color: #f8f8f8;
+}
+
+.driver-row .total-amount {
+    background-color: #f3f3f3;
+    font-weight: bold;
+}
+
+/* Detail Table */
+.detail-table-container {
+    max-height: 800px;
+    overflow-y: auto;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+}
+
+.detail-table {
+    width: 100%;
+}
+
+/* Row Types - Category, Subcategory, GL Account */
+tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+tbody tr[data-type="category"] {
+    background-color: #032d60;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+    border-left: 4px solid #0176d3;
+}
+
+tbody tr[data-type="category"]:hover {
+    background-color: #054879;
+}
+
+tbody tr[data-type="subcategory"] {
+    background-color: #e8f4ea;
+    font-weight: 600;
+    border-left: 4px solid #2e844a;
+}
+
+tbody tr[data-type="subcategory"]:hover {
+    background-color: #d4ead7;
+}
+
+tbody tr[data-type="glaccount"] {
+    background-color: #ffffff;
+    border-left: 2px solid #d8dde6;
+}
+
+tbody tr[data-type="glaccount"]:hover {
+    background-color: #f8f8f8;
+}
+
+/* Indentation levels */
+tbody tr[data-level="0"] .account-cell {
+    padding-left: 1rem;
+}
+
+tbody tr[data-level="1"] .account-cell {
+    padding-left: 2.5rem;
+}
+
+tbody tr[data-level="2"] .account-cell {
+    padding-left: 4rem;
+}
+
+/* Has children indicator */
+tbody tr[data-has-children="true"] {
+    cursor: pointer;
+}
+
+tbody tr[data-has-children="true"]:hover .chevron-icon {
+    transform: scale(1.2);
+}
+
+/* Expanded state */
+tbody tr[data-is-expanded="true"] {
+    background-color: #f3f3f3;
+}
+
+/* Keep original classes for backwards compatibility */
+.pl-row {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.type-category {
+    background-color: #032d60;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.type-category:hover {
+    background-color: #054879;
+}
+
+.type-subcategory {
+    background-color: #e8f4ea;
+    font-weight: 600;
+}
+
+.type-subcategory:hover {
+    background-color: #d4ead7;
+}
+
+.type-glaccount {
+    background-color: #ffffff;
+}
+
+.type-glaccount:hover {
+    background-color: #f8f8f8;
+}
+
+/* Indentation levels - original */
+.level-0 .account-cell {
+    padding-left: 1rem;
+}
+
+.level-1 .account-cell {
+    padding-left: 2.5rem;
+}
+
+.level-2 .account-cell {
+    padding-left: 4rem;
+}
+
+/* Category, Subcategory, GL Account styles */
+.category {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.subcategory {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: #032d60;
+}
+
+.glaccount {
+    display: flex;
+    align-items: center;
+    color: #3e3e3c;
+}
+
+.chevron-icon {
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+}
+
+.row-name {
+    flex-grow: 1;
+}
+
+.glav3-badge {
+    margin-left: 0.5rem;
+}
+
+/* Edit mode */
+.drivers-table lightning-input {
+    max-width: 150px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .pl-sheet-container {
+        padding: 0.5rem;
+    }
+
+    .slds-table {
+        font-size: 12px;
+    }
+
+    .amount-column {
+        width: 120px;
+    }
+
+    .metric-column {
+        width: 200px;
+    }
+
+    .account-column {
+        width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .summary-table,
+    .drivers-table,
+    .detail-table {
+        font-size: 11px;
+    }
+
+    .amount-column {
+        width: 100px;
+    }
+
+    .slds-table thead th {
+        padding: 0.5rem 0.25rem;
+    }
+
+    .slds-table tbody td {
+        padding: 0.25rem;
+    }
+
+    .level-1 .account-cell {
+        padding-left: 1.5rem;
+    }
+
+    .level-2 .account-cell {
+        padding-left: 2.5rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .pl-sheet-container {
+        background-color: #ffffff;
+        padding: 0;
+    }
+
+    .pl-header lightning-button-group,
+    .pl-header lightning-combobox {
+        display: none;
+    }
+
+    .drivers-table-container,
+    .detail-table-container {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .pl-row {
+        page-break-inside: avoid;
+    }
+
+    .type-category {
+        page-break-after: avoid;
+    }
+}
+
+/* Scrollbar Styling */
+.drivers-table-container::-webkit-scrollbar,
+.detail-table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.drivers-table-container::-webkit-scrollbar-track,
+.detail-table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.drivers-table-container::-webkit-scrollbar-thumb,
+.detail-table-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.drivers-table-container::-webkit-scrollbar-thumb:hover,
+.detail-table-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Loading and Error States */
+.slds-spinner_container {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pl-summary-section,
+.pl-drivers-section,
+.pl-detail-section {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Badge customization */
+lightning-badge {
+    --sds-c-badge-text-color: #032d60;
+    --sds-c-badge-color-background: #e3f2fd;
+}
+
+/* Button group spacing */
+lightning-button-group lightning-button {
+    margin-left: 0.5rem;
+}
+
+lightning-button-group lightning-button:first-child {
+    margin-left: 0;
+}
+
+/* Sticky headers */
+.summary-table thead,
+.drivers-table thead,
+.detail-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Total rows styling */
+tr[data-row-type="total"] {
+    font-weight: bold;
+    background-color: #f3f3f3;
+    border-top: 2px solid #032d60;
+    border-bottom: 2px solid #032d60;
+}
+
+/* Negative numbers in red */
+lightning-formatted-number[value^="-"] {
+    color: #c23934;
+}
+
+/* Zero values in gray */
+lightning-formatted-number[value="0"] {
+    color: #b0adab;
+}

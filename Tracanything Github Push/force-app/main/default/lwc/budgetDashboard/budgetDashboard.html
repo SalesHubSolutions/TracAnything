@@ -1,0 +1,272 @@
+<template>
+
+    <lightning-card title="Executive Summary" icon-name="standard:dashboard">
+
+        <div class="slds-grid slds-gutters slds-wrap budget">
+            <div class="slds-col slds-size_1-of-4 ">
+                <lightning-combobox label="Budget" value={selectedBudgetId} options={budgetOptions}
+                    onchange={handleBudgetChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+
+        <!-- <div slot="actions">
+            <lightning-button-group>
+                <lightning-button label="Filters" icon-name="utility:filterList"></lightning-button>
+                <lightning-button label="Export" icon-name="utility:download"></lightning-button>
+            </lightning-button-group>
+        </div> -->
+
+        <!-- Filter Row -->
+        <!-- <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox label="Timeframe" value={selectedTimeframe} options={timeframeOptions}
+                        onchange={handleTimeframeChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox label="Cost Centre" value={selectedCostCentre} options={costCentreOptions}
+                        onchange={handleCostCentreChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox label="Year-Month" value={selectedYearMonth} options={yearMonthOptions}
+                        onchange={handleYearMonthChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox label="Grouped By" value={selectedGrouping} options={groupingOptions}
+                        onchange={handleGroupingChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- KPI Cards -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <template for:each={kpiCards} for:item="kpi">
+                    <div key={kpi.id} class="slds-col slds-size_1-of-5">
+                        <div class={kpi.cardClass}>
+                            <div class="kpi-icon-container">
+                                <lightning-icon icon-name={kpi.icon} size="small" class="kpi-icon"></lightning-icon>
+                            </div>
+                            <div class="slds-text-heading_small slds-m-top_x-small">{kpi.label}</div>
+                            <div class="slds-text-heading_large slds-m-top_x-small">{kpi.value}</div>
+                            <!-- <div class={kpi.changeClass}>
+                                <lightning-icon icon-name={kpi.changeIcon} size="xx-small"></lightning-icon>
+                                {kpi.change}
+                            </div> -->
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Budget by Cost Centre and Active Drivers -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_2-of-3">
+                    <lightning-card title="Budget by Cost Centre" icon-name="standard:forecasts">
+                        <div slot="actions">
+                            <span class="subtitle">Variance of Expenses and Budget</span>
+                        </div>
+                        <div class="slds-p-around_medium">
+                            <template lwc:if={showBudgetItems}>
+                                <template for:each={budgetItems} for:item="item">
+                                <div key={item.id} class="budget-item slds-m-bottom_small">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <div class="slds-col slds-size_3-of-12">
+                                            <div class="slds-text-body_regular">{item.name}</div>
+                                            <div class="slds-text-color_weak slds-text-body_small">{item.subtitle}</div>
+                                        </div>
+                                        <div class="slds-col slds-size_7-of-12">
+                                            <div class="progress-bar-container">
+                                                <div class={item.barClass} style={item.barStyle}></div>
+                                                <span class="progress-label">{item.percentage}</span>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_2-of-12 slds-text-align_right">
+                                            <div class="slds-text-body_regular">{item.amount}</div>
+                                            <div class={item.varianceClass}>{item.variance}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            </template>
+                            <template lwc:else>
+                                No Related record found with the selected budget.
+                            </template>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3">
+                    <!-- <lightning-card title="Active Drivers" icon-name="standard:metrics">
+                        <div slot="actions">
+                            <span class="subtitle">Impact from drivers</span>
+                        </div>
+                        <div class="slds-p-around_medium">
+                            <template for:each={activeDrivers} for:item="driver">
+                                <div key={driver.id} class="driver-item slds-m-bottom_medium">
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                        <div class="slds-col">
+                                            <span class="slds-text-body_regular">{driver.name}</span>
+                                        </div>
+                                        <div class="slds-col_bump-left">
+                                            <lightning-badge label={driver.badge}
+                                                class="active-badge"></lightning-badge>
+                                        </div>
+                                    </div>
+                                    <div class="slds-text-heading_large slds-text-color_brand">{driver.value}</div>
+                                    <div class="slds-text-color_weak slds-text-body_small">{driver.subtitle}</div>
+                                    <div class="slds-grid slds-m-top_x-small">
+                                        <div class="slds-col">
+                                            <span class="slds-text-body_small slds-text-color_weak">Impact</span>
+                                        </div>
+                                        <div class="slds-col_bump-left">
+                                            <span class="slds-text-body_small">{driver.impact}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                            <lightning-button label="Apply Drivers" variant="brand" class="slds-m-top_small"
+                                style="width: 100%;"></lightning-button>
+                        </div>
+                    </lightning-card> -->
+
+                    <lightning-card title="Active Drivers" icon-name="standard:metrics">
+                        <div slot="actions">
+                            <span class="subtitle">Impact from drivers</span>
+                        </div>
+
+                        <div class="slds-p-around_medium">
+
+                            <!-- SCROLLABLE CONTAINER -->
+                            <div class="drivers-scroll">
+                                <template lwc:if={showDriverRecord}>
+                                    <template for:each={activeDrivers} for:item="driver">
+                                        <div key={driver.id} class="driver-item slds-m-bottom_medium">
+                                            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                                <div class="slds-col">
+                                                    <span class="slds-text-body_regular">{driver.name}</span>
+                                                </div>
+                                                <div class="slds-col_bump-left">
+                                                    <lightning-badge label={driver.badge}
+                                                        class="active-badge"></lightning-badge>
+                                                </div>
+                                            </div>
+
+                                            <div class="slds-text-heading_large slds-text-color_brand">
+                                                {driver.value}
+                                            </div>
+
+                                            <div class="slds-text-color_weak slds-text-body_small">
+                                                {driver.subtitle}
+                                            </div>
+
+                                            <div class="slds-grid slds-m-top_x-small">
+                                                <div class="slds-col">
+                                                    <span class="slds-text-body_small slds-text-color_weak">Impact</span>
+                                                </div>
+                                                <div class="slds-col_bump-left">
+                                                    <span class="slds-text-body_small">{driver.impact}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                                <template lwc:else>
+                                    No Related Drivers record found with the selected budget.
+                                </template>
+
+                            </div>
+                            <br>
+
+
+                            <!-- <lightning-button label="Apply Drivers" variant="brand" class="slds-m-top_small"
+                                style="width: 100%;">
+                            </lightning-button> -->
+
+                        </div>
+                    </lightning-card>
+
+
+                </div>
+            </div>
+        </div>
+
+        <!-- YTD Variance Analysis and Scenario Planning -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-card title="YTD Variance Analysis" icon-name="standard:forecasts">
+                        <div slot="actions">
+                            <span class="subtitle">Variance of Actuals Vs. Budget</span>
+                            <!-- <lightning-button label="Details" class="slds-m-left_small"></lightning-button> -->
+                        </div>
+                        <div class="slds-p-around_medium">
+                            <template lwc:if={showVarianceData}>
+                                <lightning-datatable key-field="id" data={varianceData} columns={varianceColumns}
+                                hide-checkbox-column>
+                                </lightning-datatable>
+                            </template>
+                            <template lwc:else>
+                                 No Related record found with the selected budget.
+                            </template>
+                            
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-card title="Scenario Planning" icon-name="standard:forecasts">
+                        <div slot="actions">
+                            <span class="subtitle">Growth different scenarios</span>
+                            <!-- <lightning-button label="Create" class="slds-m-left_small"></lightning-button> -->
+                        </div>
+                        <div class="slds-p-around_medium">
+                            <div class="scenarios-scroll">
+                                <template lwc:if={showScenarios}>
+                                    <template for:each={scenarios} for:item="scenario">
+                                        <div key={scenario.id} class="scenario-item slds-m-bottom_medium">
+                                            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                                <div class="slds-col">
+                                                    <span
+                                                        class="slds-text-body_regular slds-text-title_bold">{scenario.name}</span>
+                                                </div>
+                                                <div class="slds-col_bump-left">
+                                                    <lightning-badge label={scenario.badge}
+                                                        class="active-badge"></lightning-badge>
+                                                </div>
+                                            </div>
+                                            <div class="slds-text-heading_medium">{scenario.percentage}</div>
+                                            <div class="slds-text-color_weak slds-text-body_small slds-m-bottom_small">
+                                            </div>
+                                            <div class="slds-grid">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-body_small slds-text-color_weak">YoY Growth</div>
+                                                    <div class="slds-text-body_small">{scenario.growth}</div>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                                    <div class={scenario.amountClass}>{scenario.amount}</div>
+                                                    <div class={scenario.percentageClass}>{scenario.changePercent}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                                <template lwc:else>
+                                    No Related record found with the selected budget.
+                                </template>
+                                
+                            </div>
+                        </div>
+                    </lightning-card>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

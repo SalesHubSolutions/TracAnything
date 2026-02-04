@@ -1,0 +1,219 @@
+<template>
+    <lightning-card title="Payroll Input – 2026">
+
+        <div class="slds-scrollable_x">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered  excel-table">
+
+                <thead>
+                    <tr>
+                        <th>GL Account</th>
+                        <th>Primary Location</th>
+                        <th>Job Title</th>
+                        <th>Employee</th>
+                        <th>FTE</th>
+                        <th>Ordinary Rate of Pay</th>
+                        <th>Housing</th>
+                        <th>Travel / Phone / MEA</th>
+                        <th>Salaries Ex Super</th>
+                        <th>Super Guarantee</th>
+                        <th>Annual Leave</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <template for:each={rows} for:item="row">
+                        <tr key={row.recordId}>
+
+                            <td>
+                                <a data-id={row.glAccountId} data-object="GL_Account__c" onclick={navigateToRecord}>
+                                    {row.glCode}
+                                </a>
+                            </td>
+
+                            <td>{row.location}</td>
+                            <td>{row.jobTitle}</td>
+
+                            <td>
+                                <a data-id={row.resourceId} data-object="Resources__c" onclick={navigateToRecord}>
+                                    {row.employeeName}
+                                </a>
+                            </td>
+
+                            <td>
+                                <lightning-input type="number" step="0.01"
+                                    value={row.fte}
+                                    data-id={row.recordId}
+                                    data-field="SalesHub__FTE__c"
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input type="number" step="0.01"
+                                    value={row.rate}
+                                    data-id={row.recordId}
+                                    data-field="SalesHub__Ordinary_Rate_of_Pay__c"
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input type="number" step="0.01"
+                                    value={row.housing}
+                                    data-id={row.recordId}
+                                    data-field="SalesHub__Housing__c"
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </td>
+
+                            <td>
+                                <lightning-input type="number" step="0.01"
+                                    value={row.travel}
+                                    data-id={row.recordId}
+                                    data-field="SalesHub__Travel_Phone_EA_Allow__c"
+                                    onchange={handleInputChange}>
+                                </lightning-input>
+                            </td>
+
+                            <td><lightning-formatted-number value={row.salaryExSuper} format-style="currency"></lightning-formatted-number></td>
+                            <td><lightning-formatted-number value={row.superAmount} format-style="currency"></lightning-formatted-number></td>
+                            <td><lightning-formatted-number value={row.annualLeave} format-style="currency"></lightning-formatted-number></td>
+
+                        </tr>
+                    </template>
+                </tbody>
+
+                <!-- TOTAL ROW -->
+                <tfoot>
+                    <tr class="total-row">
+                        <!-- GL Account -->
+                        <td></td>
+
+                        <!-- Primary Location -->
+                        <td><strong>TOTAL</strong></td>
+
+                        <!-- Job Title (COUNT) -->
+                        <td class="number"><strong>{totals.rowCount}</strong></td>
+
+                        <!-- Employee (COUNT) -->
+                        <td class="number"><strong>{totals.rowCount}</strong></td>
+
+                        <!-- FTE (SUM, 2 decimals) -->
+                        <td class="number"><strong>{totals.totalFte}</strong></td>
+
+                        <!-- Ordinary Rate (blank like Excel) -->
+                        <td></td>
+
+                        <!-- Housing -->
+                        <td class="number">
+                            <lightning-formatted-number
+                                value={totals.totalHousing}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </td>
+
+                        <!-- Travel -->
+                        <td class="number">
+                            <lightning-formatted-number
+                                value={totals.totalTravel}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </td>
+
+                        <!-- Salaries Ex Super -->
+                        <td class="number">
+                            <lightning-formatted-number
+                                value={totals.totalSalaryExSuper}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </td>
+
+                        <!-- Super -->
+                        <td class="number">
+                            <lightning-formatted-number
+                                value={totals.totalSuper}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </td>
+
+                        <!-- Annual Leave -->
+                        <td class="number">
+                            <lightning-formatted-number
+                                value={totals.totalAnnualLeave}
+                                format-style="currency">
+                            </lightning-formatted-number>
+                        </td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+
+        <div class="slds-grid slds-grid_align-center slds-p-around_small">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button class="slds-m-left_small" label="Save" variant="brand" onclick={handleSave}></lightning-button>
+        </div>
+
+    </lightning-card>
+
+    <!-- PAYROLL SUMMARY CARD -->
+    <lightning-card title="Payroll Summary – 2026" class="slds-m-top_medium">
+        <div class="slds-scrollable_x">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered excel-table">
+                <thead>
+                    <tr>
+                        <th>GL</th>
+                        <th>Description</th>
+                        <th class="slds-text-align_right">Perm Staff</th>
+                        <th class="slds-text-align_right">Sessional</th>
+                        <th class="slds-text-align_right">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={summaryRows} for:item="s">
+                        <tr key={s.glCode}>
+                            <td>{s.glCode}</td>
+                            <td>{s.label}</td>
+                            <td class="slds-text-align_right">
+                                <lightning-formatted-number 
+                                    value={s.permStaff} 
+                                    format-style="currency"
+                                    currency-code="USD">
+                                </lightning-formatted-number>
+                            </td>
+                            <td class="slds-text-align_right">
+                                <lightning-formatted-number 
+                                    value={s.sessional} 
+                                    format-style="currency"
+                                    currency-code="USD">
+                                </lightning-formatted-number>
+                            </td>
+                            <td class="slds-text-align_right">
+                                <lightning-formatted-number 
+                                    value={s.total} 
+                                    format-style="currency"
+                                    currency-code="USD">
+                                </lightning-formatted-number>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="4"><strong>TOTAL</strong></td>
+                        <td class="slds-text-align_right">
+                            <strong>
+                                <lightning-formatted-number 
+                                    value={grandTotal} 
+                                    format-style="currency"
+                                    currency-code="USD">
+                                </lightning-formatted-number>
+                            </strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </lightning-card>
+
+</template>
