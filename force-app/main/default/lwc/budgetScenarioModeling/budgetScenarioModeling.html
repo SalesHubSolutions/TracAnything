@@ -1,0 +1,146 @@
+<!-- budgetScenarioModeling.html -->
+<template>
+    <lightning-card title="Scenario Modeling - Drivers" icon-name="standard:forecasts">
+        <div class="slds-card__header-actions" slot="actions">
+            <lightning-button 
+                label="New Driver" 
+                onclick={handleNewDriver}
+                variant="brand">
+            </lightning-button>
+            <lightning-button 
+                label="Apply Drivers" 
+                onclick={handleApplyDrivers}
+                variant="success"
+                disabled={isLoading}>
+            </lightning-button>
+        </div>
+        
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+            
+            <!-- Drivers Summary Cards -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-box slds-theme_default">
+                        <div class="slds-text-heading_small">Total Drivers</div>
+                        <div class="slds-text-heading_large">{drivers.length}</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-box slds-theme_default">
+                        <div class="slds-text-heading_small">Total Budget</div>
+                        <div class="slds-text-heading_large">
+                            <lightning-formatted-number 
+                                value={totalBudget} 
+                                format-style="currency"
+                                currency-code="USD">
+                            </lightning-formatted-number>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <div class="slds-box slds-theme_default">
+                        <div class="slds-text-heading_small">Budget Lines</div>
+                        <div class="slds-text-heading_large">{budgetLines.length}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Drivers Data Table -->
+            <template if:true={hasDrivers}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={drivers}
+                    columns={columns}
+                    onrowaction={handleRowAction}
+                    onsave={handleSaveDrivers}
+                    draft-values={draftValues}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            
+            <template if:false={hasDrivers}>
+                <div class="slds-text-align_center slds-p-around_medium">
+                    <p class="slds-text-body_regular">No drivers configured yet.</p>
+                    <p class="slds-text-body_small slds-m-top_small">
+                        Click "New Driver" to add your first driver and start scenario modeling.
+                    </p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+    
+    <!-- Driver Form Modal -->
+    <template if:true={showDriverForm}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            onclick={handleCloseDriverForm}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium">
+                        <!-- {selectedDriver.Id ? 'Edit Driver' : 'New Driver'} -->
+                         Driver
+                    </h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-edit-form 
+                        object-api-name="Driver__c"
+                        record-id={selectedDriver.Id}
+                        onsubmit={handleDriverFormSubmit}
+                        onsuccess={handleDriverFormSuccess}>
+                        
+                        <lightning-input-field 
+                            field-name="Name" 
+                            required>
+                        </lightning-input-field>
+                        
+                        <lightning-input-field 
+                            field-name="Driver_Type__c" 
+                            required>
+                        </lightning-input-field>
+                        
+                        <lightning-input-field 
+                            field-name="Value__c" 
+                            required>
+                        </lightning-input-field>
+                        
+                        <lightning-input-field 
+                            field-name="Value_Type__c" 
+                            required>
+                        </lightning-input-field>
+                        
+                        <lightning-input-field 
+                            field-name="Apply_To_Cost_Center__c">
+                        </lightning-input-field>
+                        
+                        <lightning-input-field 
+                            field-name="Apply_To_GL_Account__c">
+                        </lightning-input-field>
+                        
+                        <lightning-input-field 
+                            field-name="Description__c">
+                        </lightning-input-field>
+                        
+                        <div class="slds-m-top_medium">
+                            <lightning-button 
+                                type="submit" 
+                                label="Save" 
+                                variant="brand">
+                            </lightning-button>
+                            <lightning-button 
+                                label="Cancel" 
+                                onclick={handleCloseDriverForm}>
+                            </lightning-button>
+                        </div>
+                    </lightning-record-edit-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

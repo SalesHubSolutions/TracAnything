@@ -1,0 +1,177 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal Header -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+                    onclick={handleCancel}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" size="small"
+                        variant="inverse"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">New Skill</h2>
+            </header>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div class="slds-text-align_right slds-m-bottom_small">
+                    <span class="slds-text-color_error">*</span>
+                    <span class="slds-text-body_small"> = Required Information</span>
+                </div>
+
+                <!-- Information Section -->
+                <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate slds-p-horizontal_small" title="Information">Information</span>
+                    </h3>
+                    <div class="slds-section__content">
+                        <div class="slds-form slds-p-around_small">
+                            <!-- First Row: Skill Name and Owner -->
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <!-- Skill Name -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="skill-name">
+                                            <abbr class="slds-required" title="required">*</abbr>
+                                            Skill Name
+                                        </label>
+                                        <div class="slds-form-element__control">
+                                            <input type="text" id="skill-name" class={skillNameInputClass}
+                                                placeholder="" value={skillName} onchange={handleSkillNameChange}
+                                                onblur={handleSkillNameBlur} />
+                                        </div>
+                                        <template lwc:if={showSkillNameError}>
+                                            <div class="slds-form-element__help" id="skill-name-error">
+                                                Complete this field.
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <!-- Owner -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="owner">Owner</label>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-pill_container">
+                                                <span class="slds-pill">
+                                                    <span class="slds-pill__label">
+                                                        <lightning-icon icon-name="standard:user" size="x-small"
+                                                            class="slds-m-right_xx-small">
+                                                        </lightning-icon>
+                                                        {ownerName}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Second Row: Type and Active -->
+                            <div class="slds-grid slds-gutters slds-wrap slds-m-top_small">
+                                <!-- Type -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="type-select">Type</label>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-select_container">
+                                                <select id="type-select" class="slds-select" value={selectedType}
+                                                    onchange={handleTypeChange}>
+                                                    <option value="">--None--</option>
+                                                    <option value="Certification">Certification</option>                                                    
+                                                    <option value="Language">Language</option>
+                                                    <option value="Soft Skill">Skill</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Active -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label">Active</label>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-checkbox">
+                                                <input type="checkbox" id="active-checkbox" checked={isActive}
+                                                    onchange={handleActiveChange} />
+                                                <label class="slds-checkbox__label" for="active-checkbox">
+                                                    <span class="slds-checkbox_faux"></span>
+                                                    <span class="slds-form-element__label"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Third Row: Skill Notes -->
+                            <div class="slds-grid slds-gutters slds-wrap slds-m-top_small">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="skill-notes">
+                                            Skill Notes
+                                            <lightning-icon icon-name="utility:info" alternative-text="Information"
+                                                size="xx-small" class="slds-m-left_xx-small">
+                                            </lightning-icon>
+                                        </label>
+                                        <div class="slds-form-element__control">
+                                            <lightning-input-rich-text value={skillNotes}
+                                                onchange={handleSkillNotesChange}
+                                                formats="font, size, bold, italic, underline, strike, list, indent, align, link, image, clean">
+                                            </lightning-input-rich-text>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mass Assign to Roles -->
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label">
+                                            Mass Assign to Roles
+                                            <lightning-icon icon-name="utility:info" alternative-text="Information"
+                                                size="xx-small" class="slds-m-left_xx-small">
+                                            </lightning-icon>
+                                        </label>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-checkbox">
+                                                <input type="checkbox" id="mass-assign-checkbox"
+                                                    checked={massAssignToRoles} onchange={handleMassAssignChange} />
+                                                <label class="slds-checkbox__label" for="mass-assign-checkbox">
+                                                    <span class="slds-checkbox_faux"></span>
+                                                    <span class="slds-form-element__label"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={handleCancel} disabled={isSaving}>
+                    Cancel
+                </button>
+                <button class="slds-button slds-button_neutral" onclick={handleSaveAndNew} disabled={isSaving}>
+                    <template lwc:if={isSaving}>
+                        <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                    </template>
+                    Save & New
+                </button>
+                <button class="slds-button slds-button_brand" onclick={handleSave} disabled={isSaving}>
+                    <template lwc:if={isSaving}>
+                        <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                    </template>
+                    Save
+                </button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

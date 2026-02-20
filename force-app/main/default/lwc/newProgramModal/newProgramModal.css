@@ -1,0 +1,11 @@
+/* Center align modal footer */
+.custom-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Add spacing between buttons */
+.custom-footer .slds-button-group lightning-button {
+    margin: 0 0.75rem; /* space between buttons */
+}

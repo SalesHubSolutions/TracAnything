@@ -1,0 +1,170 @@
+<template>
+    <lightning-card title="Budget CSV Uploader" icon-name="custom:custom63">
+        <div class="slds-p-around_medium">
+            <!-- Upload Type Selection -->
+            <lightning-radio-group 
+                name="uploadType"
+                label="Select Upload Type"
+                options={uploadTypeOptions}
+                value={uploadType}
+                onchange={handleUploadTypeChange}
+                type="button"
+                class="slds-m-bottom_medium">
+            </lightning-radio-group>
+
+            <!-- Template Download -->
+            <div class="slds-m-bottom_medium">
+                <lightning-button
+                    label="Download CSV Template"
+                    icon-name="utility:download"
+                    onclick={handleDownloadTemplate}
+                    variant="brand-outline">
+                </lightning-button>
+            </div>
+
+            <!-- File Upload Section -->
+            <div class="slds-m-bottom_medium">
+                <lightning-input
+                    type="file"
+                    label="Select CSV Files (Multiple files allowed)"
+                    accept={acceptedFormats}
+                    onchange={handleFileChange}
+                    multiple>
+                </lightning-input>
+            </div>
+
+            <!-- Selected Files List -->
+            <template if:true={files.length}>
+                <div class="slds-m-bottom_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                        Selected Files ({files.length}):
+                    </h3>
+                    <template for:each={files} for:item="file">
+                        <div key={file.id} class="slds-box slds-box_x-small slds-m-bottom_x-small slds-grid slds-grid_align-spread">
+                            <div>
+                                <lightning-icon icon-name="doctype:csv" size="small" class="slds-m-right_x-small"></lightning-icon>
+                                <span class="slds-text-body_regular">{file.name}</span>
+                                <span class="slds-text-color_weak slds-m-left_x-small">({file.size})</span>
+                            </div>
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                alternative-text="Remove"
+                                data-filename={file.name}
+                                onclick={handleRemoveFile}
+                                variant="bare">
+                            </lightning-button-icon>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Upload Button -->
+            <lightning-button
+                label={uploadButtonLabel}
+                variant="brand"
+                onclick={handleUpload}
+                disabled={isDisabled}
+                class="slds-m-top_medium">
+            </lightning-button>
+
+            <!-- Upload Progress -->
+            <template if:true={isUploading}>
+                <div class="slds-m-top_medium">
+                    <div class="slds-text-align_center slds-m-bottom_small">
+                        <lightning-spinner alternative-text="Uploading" size="medium"></lightning-spinner>
+                        <p class="slds-m-top_small slds-text-body_regular">
+                            Uploading {files.length} file(s)... Please wait.
+                        </p>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Upload Results -->
+            <template if:true={showResults}>
+                <div class="slds-m-top_large">
+                    <h3 class="slds-text-heading_medium slds-m-bottom_medium">Upload Results</h3>
+                    
+                    <template for:each={uploadResults} for:item="result">
+                        <div key={result.fileName} class="slds-box slds-m-bottom_medium">
+                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                <h4 class="slds-text-heading_small">
+                                    <template if:true={result.success}>
+                                        <lightning-icon 
+                                            icon-name="utility:success"
+                                            size="x-small"
+                                            variant="success"
+                                            class="slds-m-right_x-small">
+                                        </lightning-icon>
+                                    </template>
+                                    <template if:false={result.success}>
+                                        <lightning-icon 
+                                            icon-name="utility:error"
+                                            size="x-small"
+                                            variant="error"
+                                            class="slds-m-right_x-small">
+                                        </lightning-icon>
+                                    </template>
+                                    {result.fileName}
+                                </h4>
+                            </div>
+                            
+                            <div class="slds-text-body_regular slds-m-bottom_small">
+                                <p><strong>Status:</strong> {result.message}</p>
+                                <p><strong>Records Processed:</strong> {result.recordsProcessed}</p>
+                                <p><strong>Records Success:</strong> {result.recordsSuccess}</p>
+                                <p><strong>Records Failed:</strong> {result.recordsFailed}</p>
+                            </div>
+
+                            <!-- Error Details -->
+                            <template if:true={result.errors.length}>
+                                <div class="slds-m-top_small">
+                                    <lightning-button
+                                        label="Download Error Report"
+                                        icon-name="utility:download"
+                                        data-filename={result.fileName}
+                                        onclick={downloadErrorReport}
+                                        variant="destructive-text">
+                                    </lightning-button>
+                                    
+                                    <div class="slds-m-top_small slds-box slds-theme_shade slds-p-around_small" style="max-height: 200px; overflow-y: auto;">
+                                        <h5 class="slds-text-heading_x-small slds-m-bottom_x-small">Error Details (showing first 10):</h5>
+                                        <template for:each={result.errors} for:item="error" for:index="index">
+                                            <template if:true={error.showInUI}>
+                                                <p key={error.row} class="slds-text-color_error slds-text-body_small">
+                                                    Row {error.row}: {error.message}
+                                                </p>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Uploaded Data Table -->
+            <template if:true={showDataTable}>
+                <div class="slds-m-top_large">
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium">
+                        <h3 class="slds-text-heading_medium">Recently Uploaded Records</h3>
+                        <lightning-button
+                            label="Refresh"
+                            icon-name="utility:refresh"
+                            onclick={loadUploadedData}
+                            variant="neutral">
+                        </lightning-button>
+                    </div>
+                    
+                    <lightning-datatable
+                        key-field="Id"
+                        data={uploadedData}
+                        columns={tableColumns}
+                        hide-checkbox-column
+                        show-row-number-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,146 @@
+<template>
+    <!-- Row 1 -->
+    <div class="slds-grid slds-wrap slds-gutters">
+        <!-- Whiteboard Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="icon-wrapper icon-gray">
+                        <lightning-icon icon-name="standard:kanban" alternative-text="Whiteboard" size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Whiteboard</h2>
+                        <p class="card-description">
+                            Use the Kanban Whiteboard to progress your actions and log time
+                        </p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <lightning-button variant="brand" label="View Whiteboard" onclick={handleViewWhiteboard}
+                        class="card-button">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timesheet Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="icon-wrapper icon-green">
+                        <lightning-icon icon-name="standard:timesheet" alternative-text="Timesheet" size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Timesheet</h2>
+                        <p class="card-description">
+                            View all of your actions for the week. Log billable and non-billable hours, add notes or
+                            'track' your time as you work
+                        </p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <lightning-button variant="brand" label="Timesheet" onclick={handleTimesheet}
+                        class="card-button">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Expenses Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="icon-wrapper icon-cyan">
+                        <lightning-icon icon-name="standard:receipt" alternative-text="Log Expenses" size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Log Expenses</h2>
+                        <p class="card-description">
+                            Submit your expenses against a project and attach a copy of the receipt
+                        </p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <lightning-button variant="brand" label="Log Expenses" onclick={handleLogExpenses}
+                        class="card-button">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+        <!-- Action Pad Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="icon-wrapper icon-lime">
+                        <lightning-icon icon-name="standard:record" alternative-text="Action Pad" size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Action Pad</h2>
+                        <p class="card-description">
+                            Manage all of your Actions in one central place
+                        </p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <lightning-button variant="brand" label="View Action Pad" onclick={handleViewActionPad}
+                        class="card-button">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issue Log Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="icon-wrapper icon-pink">
+                        <lightning-icon icon-name="standard:portal" alternative-text="Issue Log" size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Issue Log</h2>
+                        <p class="card-description">
+                            Keep track of all the Issues relating to your Projects
+                        </p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <lightning-button variant="brand" label="View Issue Log" onclick={handleViewIssueLog}
+                        class="card-button">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Log Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="icon-wrapper icon-blue">
+                        <lightning-icon icon-name="standard:apex" alternative-text="Risk Log" size="medium">
+                        </lightning-icon>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="card-title">Risk Log</h2>
+                        <p class="card-description">
+                            Keep track of all the Risk relating to your Projects
+                        </p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <lightning-button variant="brand" label="View Risk Log" onclick={handleViewRiskLog}
+                        class="card-button">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

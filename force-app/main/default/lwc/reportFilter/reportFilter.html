@@ -1,0 +1,251 @@
+<template>
+    <lightning-card title="Driver-Based Forecasting Engine" icon-name="standard:report">
+        <!-- Filter Section -->
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters">
+                <!-- Budget Selection -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="Budget"
+                        value={selectedBudgetId}
+                        placeholder="Select Budget"
+                        options={budgetOptions}
+                        onchange={handleBudgetChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+                <!-- Number of Months -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-input
+                        type="number"
+                        label="Number of Months"
+                        value={numberOfMonths}
+                        onchange={handleNumberOfMonthsChange}
+                        min="1"
+                        max="60"
+                        required>
+                    </lightning-input>
+                </div>
+
+                <!-- Starting Date -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-input
+                        type="date"
+                        label="Starting Accounting Period"
+                        value={startingDate}
+                        onchange={handleStartDateChange}
+                        required>
+                    </lightning-input>
+                </div>
+ 
+                <!-- Ending Date (Auto-calculated) -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-input
+                        type="date"
+                        label="Ending Accounting Period"
+                        value={endingDate}
+                        disabled
+                        required>
+                    </lightning-input>
+                </div>
+
+                <!-- Cost Center Filter -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="Filter by Cost Center"
+                        value={selectedCostCenter}
+                        placeholder="All Cost Centers"
+                        options={costCenterOptions}
+                        onchange={handleCostCenterChange}>
+                    </lightning-combobox>
+                </div>
+ 
+                <!-- Sub Type 1 -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="Sub Type 1"
+                        value={subType1}
+                        placeholder="All"
+                        options={subType1Options}
+                        onchange={handleSubType1Change}>
+                    </lightning-combobox>
+                </div>
+ 
+                <!-- Sub Type 2 -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="Sub Type 2"
+                        value={subType2}
+                        placeholder="All"
+                        options={subType2Options}
+                        onchange={handleSubType2Change}>
+                    </lightning-combobox>
+                </div>
+
+                <!-- Department -->
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="Department"
+                        value={selectedDepartment}
+                        placeholder="All Department"
+                        options={DepartmentOptions}
+                        onchange={handleDepartmentChange}>
+                    </lightning-combobox>
+                </div>  
+                
+                   <!-- GL Account -->
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="GL Account"
+                        value={selectedGLAccount}
+                        placeholder="All GL Accounts"
+                        options={glAccountOptions}
+                        onchange={handleGLAccountChange}>
+                    </lightning-combobox>
+                </div> 
+
+                <!-- GL Variable 1 -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="GL Variable 1"
+                        value={glVariable1}
+                        placeholder="All"
+                        options={viewVariable1Options}
+                        onchange={handleVariableChange}
+                        >
+                    </lightning-combobox>
+                </div>
+
+                <!-- GL Variable 2 -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="GL Variable 2"
+                        value={glVariable2}
+                        placeholder="All"
+                        options={viewVariable2Options}
+                        onchange={handleVariableSecondChange}
+                        >
+                    </lightning-combobox>
+                </div>
+ 
+                <!-- View Mode -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="View Mode"
+                        value={viewMode}
+                        placeholder="Select View"
+                        options={viewModeOptions}
+                        onchange={handleViewModeChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+                <!-- Driver Type -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                        label="Driver Type"
+                        value={driverType}
+                        placeholder="Select Driver Type"
+                        options={driverTypeOptions}
+                        onchange={handleDriverTypeChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+ 
+                <!-- Driver Value -->
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                    <lightning-input
+                        type="number"
+                        label="Driver Value (%)"
+                        value={driverValue}
+                        onchange={handleDriverValueChange}
+                        step="0.01"
+                        required>
+                    </lightning-input>
+                </div>
+                              
+            </div>
+
+            
+ 
+            <!-- Information Box -->
+            <div class="slds-m-top_medium">
+                <lightning-formatted-rich-text
+                    value="<p><strong>Note:</strong> Each time you click Run, a new report version will be created showing calculated amounts based on the selected driver and view mode.</p>">
+                </lightning-formatted-rich-text>
+            </div>
+ 
+            <!-- Run Button -->
+            <div class="slds-m-top_medium slds-text-align_center">
+                <lightning-button
+                    variant="brand"
+                    label="Run Report"
+                    onclick={handleRun}
+                    disabled={isLoading}
+                    icon-name="utility:preview"
+                    class="slds-m-left_x-small">
+                </lightning-button>
+                <lightning-spinner if:true={isLoading} alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </div>
+ 
+        <!-- Data Tables Section -->
+        <div class="slds-p-around_medium" if:true={showTable}>
+            <div class="slds-text-heading_medium slds-m-bottom_medium slds-text-align_center">
+                Generated Reports
+            </div>
+           
+            <!-- Loop through each report table -->
+            <template for:each={reportTables} for:item="table">
+                <div key={table.id} class="report-table-container slds-m-bottom_x-large slds-box slds-theme_shade">
+                    <!-- Table Title with Finalize Button -->
+                    <div class="slds-grid slds-grid_align-spread slds-p-around_small slds-theme_alert-texture" 
+                         style="background-color: #0070d2; color: white;">
+                        <div class="slds-col slds-text-heading_small">
+                            <lightning-icon
+                                icon-name="standard:report"
+                                size="small"
+                                alternative-text="Report"
+                                class="slds-m-right_x-small">
+                            </lightning-icon>
+                            {table.title}
+                        </div>
+                        <div class="slds-col slds-no-flex">
+                            <lightning-button
+                                if:false={table.isFinalized}
+                                variant="success"
+                                label="Finalize Version"
+                                title="Save this version to Budget_Version__c"
+                                icon-name="utility:check"
+                                onclick={handleFinalize}
+                                data-table-id={table.id}
+                                class="finalize-button">
+                            </lightning-button>
+                            <lightning-badge 
+                                if:true={table.isFinalized}
+                                label="Finalized"
+                                class="slds-theme_success">
+                            </lightning-badge>
+                        </div>
+                    </div>
+                   
+                    <!-- Data Table -->
+                    <div class="slds-scrollable_x">
+                        <!-- Custom header to show Actual/Forecast colors -->
+                        <lightning-datatable
+                            key-field="id"
+                            data={table.data}
+                            columns={table.columns}
+                            hide-checkbox-column
+                            class="report-table custom-datatable"
+                            draft-values={draftValues}
+                            onsave={handleSave}
+                            >
+                        </lightning-datatable>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,283 @@
+<template>
+    <!-- ================= COMPREHENSIVE FILTER BAR ================= -->
+    <div class="slds-box slds-m-around_medium slds-theme_default">
+
+        <!-- PRIMARY FILTERS (Row 1) -->
+        <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_small">
+
+            <!-- Period Type -->
+            <div class="slds-col slds-size_1-of-5">
+                <lightning-combobox label="Period Type" value={periodType} options={periodTypeOptions}
+                    data-field="periodType" onchange={handleFilterChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Fiscal Year -->
+            <div class="slds-col slds-size_1-of-5">
+                <lightning-combobox label="Fiscal Year" value={fiscalYear} options={yearOptions} data-field="fiscalYear"
+                    onchange={handleFilterChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Budget Version -->
+            <div class="slds-col slds-size_1-of-5">
+                <lightning-combobox label="Budget Version" value={budgetVersion} options={budgetVersionOptions}
+                    data-field="budgetVersion" onchange={handleFilterChange}>
+                </lightning-combobox>
+            </div>
+
+            <!-- Scenario -->
+            <div class="slds-col slds-size_1-of-5">
+                <lightning-combobox label="Scenario" value={scenario} options={scenarioOptions} data-field="scenario"
+                    onchange={handleFilterChange}>
+                </lightning-combobox>
+            </div>
+
+        </div>
+
+        <!-- SECONDARY FILTERS (Row 2) -->
+        <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_small">
+
+            <!-- Cost Center (Combo Input) -->
+            <div class="slds-col slds-size_1-of-5">
+                <lightning-combobox label="Cost Center" value={costCenter} options={costCenterOptions}
+                    data-field="costCenter" onchange={handleFilterChange} placeholder="Search or select...">
+                </lightning-combobox>
+            </div>
+
+            <!-- GL Account (Combo Input) -->
+            <div class="slds-col slds-size_1-of-5">
+                <lightning-combobox label="GL Account" value={glAccount} options={glAccountOptions}
+                    data-field="glAccount" onchange={handleFilterChange} placeholder="Search or select...">
+                </lightning-combobox>
+            </div>
+
+            <!-- Variance Min -->
+            <!-- <div class="slds-col slds-size_1-of-5">
+                <lightning-input
+                    type="number"
+                    label="Variance Min"
+                    value={varianceMin}
+                    data-field="varianceMin"
+                    onchange={handleVarianceChange}
+                    formatter="currency"
+                    step="0.01">
+                </lightning-input>
+            </div> -->
+
+            <!-- Variance Max -->
+            <!-- <div class="slds-col slds-size_1-of-5">
+                <lightning-input
+                    type="number"
+                    label="Variance Max"
+                    value={varianceMax}
+                    data-field="varianceMax"
+                    onchange={handleVarianceChange}
+                    formatter="currency"
+                    step="0.01">
+                </lightning-input>
+            </div> -->
+
+
+        </div>
+
+        <div class="slds-grid slds-grid_vertical-align-right">
+            <lightning-button label="Apply Filters" variant="brand" onclick={handleApplyFilters}
+                class="slds-m-right_x-small">
+            </lightning-button>
+
+            <lightning-button label="Clear" variant="neutral" onclick={handleClearFilters}>
+            </lightning-button>
+        </div>
+    </div>
+
+    <!-- ================= MAIN DASHBOARD CARD ================= -->
+    <lightning-card title="Executive FP&A Dashboard" icon-name="standard:dashboard">
+
+        <!-- ================= KPI STRIP (7 METRICS) ================= -->
+        <div class="slds-grid slds-wrap slds-p-around_medium">
+
+            <!-- Net Income -->
+            <!-- <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#1A5ED4">
+                    <p>Net Income (Net Profit)</p>
+                    <h1>{netIncome}</h1>
+                </div>
+            </div> -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#1A5ED4">
+                    <p>Net Income (Net Profit)</p>
+                    <h1>
+                        {netIncome}
+                        <span class={netIncomeArrowClass}>
+                            {netIncomeArrow}
+                        </span>
+                    </h1>
+                </div>
+            </div>
+
+
+
+            <!-- Total Revenue -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#959595">
+                    <p>Total Revenue</p>
+                    <h1>
+                        {revenue}
+                        <span class={revenueArrowClass}>
+                            {revenueArrow}
+                        </span>
+                    </h1>
+                </div>
+            </div>
+
+
+            <!-- Total Cost of Sale -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#FF2007">
+                    <p>Total Cost of Sale</p>
+                    <h1>{cogs}</h1>
+                </div>
+            </div>
+
+            <!-- Gross Profit -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#60B329">
+                    <p>Gross Profit</p>
+                    <h1>{grossProfit}</h1>
+                </div>
+            </div>
+
+            <!-- Total Expenses -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#FF6702">
+                    <p>Total Expenses</p>
+                    <h1>
+                        {totalExpense}
+                        <span class={totalExpenseArrowClass}>
+                            {totalExpenseArrow}
+                        </span>
+                    </h1>
+                </div>
+            </div>
+
+
+            <!-- Employment Expenses -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#e48bf1">
+                    <p>Employment Expenses (Payroll)</p>
+                    <h1>{employmentExpense}</h1>
+                </div>
+            </div>
+
+            <!-- Other Operating Expenses -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#82ece7">
+                    <p>Other Operating Expenses</p>
+                    <h1>{operatingExpense}</h1>
+                </div>
+            </div>
+
+            <!-- Total Units -->
+            <div class="slds-col slds-size_1-of-4 slds-p-around_small">
+                <div class="kpi-card" style="background:#3680e9">
+                    <p>Total Units</p>
+                    <h1>{units}</h1>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= CHARTS SECTION ================= -->       
+
+        <!-- ROW 1: Two charts side by side -->
+        <div class="slds-grid slds-wrap slds-p-horizontal_medium slds-p-bottom_small">
+
+            <!-- BAR CHART -->
+            <div class="slds-col slds-size_1-of-1 slds-p-horizontal_small">
+                <lightning-card title="Budget vs Actual">
+                    <div class="slds-card__body slds-p-around_medium">
+                        <div class="chart-container">
+                            <canvas data-id="bar" lwc:dom="manual" width="800" height="400">
+                            </canvas>
+                        </div>
+                    </div>
+                </lightning-card>
+            </div>
+
+            <!-- PIE CHART -->
+            <!-- <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                <lightning-card title="Actual Distribution">
+                    <div class="slds-card__body slds-p-around_medium">
+                        <div class="chart-container">
+                            <canvas data-id="pieChart" lwc:dom="manual" width="800" height="400">
+                            </canvas>
+
+                        </div>
+                    </div>
+                </lightning-card>
+            </div> -->
+
+        </div>
+
+         <div class="slds-grid slds-wrap slds-p-horizontal_medium slds-p-bottom_medium">
+             <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                <lightning-card title="Actual Distribution">
+                    <div class="slds-card__body slds-p-around_medium">
+                        <div class="chart-container">
+                            <canvas data-id="pieChart" lwc:dom="manual" width="800" height="400">
+                            </canvas>
+
+                        </div>
+                    </div>
+                </lightning-card>
+            </div>
+        </div>
+
+        <!-- ROW 2: Doughnut chart FULL WIDTH (separate grid!) -->
+        <div class="slds-grid slds-wrap slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-col slds-size_1-of-1 slds-p-horizontal_small">
+                <lightning-card title="Budget by Expense Category">
+                    <div class="slds-card__body slds-p-around_medium">
+                        <div class="chart-container">
+                            <canvas data-id="expenseChart" lwc:dom="manual" width="1200" height="450">
+                            </canvas>
+
+                        </div>
+                    </div>
+                </lightning-card>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- ================= DATA TABLE ================= -->
+
+        <div class="slds-grid slds-wrap slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <div class="slds-col slds-size_1-of-1">
+
+                <lightning-card title="Financial Details" icon-name="standard:table">
+
+                    <div class="slds-p-around_medium">
+
+                        <div class="slds-scrollable_y datatable-scroll" style="height:220px;">
+
+                            <lightning-datatable key-field="id" data={financialData} columns={columns}
+                                hide-checkbox-column show-row-number-column class="slds-table_header-fixed">
+                            </lightning-datatable>
+
+                        </div>
+
+                    </div>
+
+                </lightning-card>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+</template>

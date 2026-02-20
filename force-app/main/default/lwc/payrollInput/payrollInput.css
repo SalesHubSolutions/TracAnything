@@ -1,0 +1,160 @@
+.filters {
+    padding: 10px;
+    background: #f4f6f9;
+}
+
+.excel-container {
+    overflow-x: auto;
+}
+
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.excel-table th {
+    background-color: #1f3a8a;
+    color: white;
+    padding: 8px;
+    border: 1px solid #d8dde6;
+    text-align: left;
+}
+
+.excel-table td {
+    border: 1px solid #d8dde6;
+    padding: 6px;
+}
+
+.excel-table .number {
+    text-align: right;
+}
+
+.total-row td {
+    font-weight: bold;
+    background-color: #e5e7eb;
+}
+
+.action-bar {
+    background: #f4f6f9;
+}
+
+.excel-table {
+    width: 100%;
+    font-size: 12px;
+}
+
+.excel-table th {
+    background-color: #1f3a8a;
+    color: #fff;
+    padding: 8px;
+    white-space: nowrap;
+}
+
+.excel-table td {
+    padding: 6px;
+    white-space: nowrap;
+}
+
+.number {
+    text-align: right;
+}
+
+.total-row td {
+    background-color: #e5e7eb;
+    font-weight: bold;
+    text-align: center;
+    font-size: medium;
+}
+
+.edit-table{
+    width: 8rem;
+}
+
+.excel-table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+}
+
+.excel-table th {
+    background: #1f3a8a;
+    color: white;
+    padding: 8px;
+    font-weight: bold;
+}
+
+.excel-table td {
+    padding: 6px;
+    border: 1px solid #d8dde6;
+}
+
+.number {
+    text-align: right;
+}
+
+.total-row td {
+    background: #e5e7eb;
+    font-weight: bold;
+}
+
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.excel-table th,
+.excel-table td {
+    padding: 8px;
+    border: 1px solid #d0d0d0;
+    text-align: left;
+}
+
+/* .excel-table th {
+    background-color: #f3f3f3;
+    font-weight: bold;
+} */
+
+.excel-table .number {
+    text-align: right;
+}
+
+.total-row {
+    background-color: #f9f9f9;
+    font-weight: bold;
+}
+
+.total-row td {
+    border-top: 2px solid #000;
+}
+
+/* Input field styling */
+.excel-table lightning-input {
+    --sds-c-input-text-align: right;
+}
+
+/* Summary card specific styling */
+.excel-table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table th,
+.custom-table td {
+    border: 1px solid #d8dde6;
+    padding: 8px;
+    text-align: left;
+}
+
+.custom-table th {
+    background-color: #f3f3f3;
+    font-weight: bold;
+}
+
+.total-row {
+    background-color: #f3f3f3;
+}

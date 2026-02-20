@@ -1,0 +1,307 @@
+<template>
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">New Program</h2>
+                </header>
+
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-text-align_right slds-m-bottom_small">
+                        <span class="slds-text-color_error">* = Required Information</span>
+                    </div>
+
+                    <!-- Information Section -->
+                    <lightning-card title="Information">
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <!-- Left Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <!-- Program Name -->
+                                    <lightning-input label="Program Name" name="programName" value={programName}
+                                        onchange={handleProgramNameChange} required>
+                                    </lightning-input>
+
+                                    <!-- Program Owner -->
+                                    <lightning-combobox name="Program Owner" label="Program Owner" value={programOwner}
+                                        options={programOptions} onchange={handleProgramOwnerChange}
+                                        placeholder="Search Roles...">
+                                    </lightning-combobox>
+
+                                    <!-- Portfolio -->
+                                    <lightning-input label="Portfolio" name="portfolio" value={portfolio}
+                                        onchange={handlePortfolioChange} placeholder="Search Portfolios...">
+                                    </lightning-input>
+
+                                    <!-- Account -->
+                                    <lightning-combobox name="account" label="Account" placeholder="Select an Account"
+                                        options={accountOptions} value={selectedAccountId}
+                                        onchange={handleAccountChange}>
+                                    </lightning-combobox>
+
+
+                                    <!-- Start Date -->
+                                    <lightning-input type="date" label="Start Date" name="startDate" value={startDate}
+                                        onchange={handleStartDateChange}>
+                                    </lightning-input>
+
+                                    <!-- Baseline Start Date -->
+                                    <lightning-input type="date" label="Baseline Start Date" name="baselineStartDate"
+                                        value={baselineStartDate} onchange={handleBaselineStartDateChange}>
+                                    </lightning-input>
+
+                                    <!-- Program Budget -->
+                                    <lightning-input type="number" label="Program Budget" name="programBudget"
+                                        value={programBudget} onchange={handleProgramBudgetChange} formatter="currency">
+                                    </lightning-input>
+
+                                    <!-- Complete Actions -->
+                                    <lightning-input type="number" label="Complete Actions" name="completeActions"
+                                        value={completeActions} onchange={handleCompleteActionChange}>
+                                    </lightning-input>
+
+                                    <!-- Program Reference # -->
+                                    <lightning-input label="Program Reference #" name="programReference"
+                                        value={programReference} onchange={handleProgramReferenceChange}>
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <!-- Owner (Display Only) -->
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label">Owner</label>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-border_bottom slds-p-vertical_xx-small">
+                                                <lightning-icon icon-name="standard:user" size="x-small"
+                                                    class="slds-m-right_x-small"></lightning-icon>
+                                                Evaluation User
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Priority -->
+                                    <lightning-combobox label="Priority" name="priority" value={priority}
+                                        placeholder="--None--" options={priorityOptions}
+                                        onchange={handlePriorityChange}>
+                                    </lightning-combobox>
+
+                                    <!-- Status -->
+                                    <lightning-combobox label="Status" name="status" value={status}
+                                        placeholder="--None--" options={statusOptions} onchange={handleStatusChange}>
+                                    </lightning-combobox>
+
+                                    <!-- End Date -->
+                                    <lightning-input type="date" label="End Date" name="endDate" value={endDate}
+                                        onchange={handleEndDateChange}>
+                                    </lightning-input>
+
+                                    <!-- Baseline End Date -->
+                                    <lightning-input type="date" label="Baseline End Date" name="baselineEndDate"
+                                        value={baselineEndDate} onchange={handleBaselineEndDateChange}>
+                                    </lightning-input>
+
+                                    <!-- Total Project Budget -->
+                                    <lightning-input type="number" label="Total Project Budget"
+                                        name="totalProjectBudget" value={totalProjectBudget}
+                                        onchange={handleTotalProjectBudgetChange} formatter="currency">
+                                    </lightning-input>
+
+                                    <!-- Total Actions -->
+                                    <lightning-input type="number" label="Total Actions" name="totalActions"
+                                        value={totalActions} onchange={handleTotalActionChange}>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-card>
+
+                    <!-- Hours Information Section -->
+                    <lightning-card title="Hours Information" class="slds-m-top_medium">
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <!-- Left Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <!-- Hours Scheduled - Billable -->
+                                    <lightning-input type="number" label="Hours Scheduled - Billable"
+                                        name="hoursScheduledBillable" value={hoursScheduledBillable}
+                                        onchange={handleHoursScheduledBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Hours Completed - Billable -->
+                                    <lightning-input type="number" label="Hours Completed - Billable"
+                                        name="hoursCompletedBillable" value={hoursCompletedBillable}
+                                        onchange={handleHoursCompletedBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Hours Remaining - Billable -->
+                                    <lightning-input type="number" label="Hours Remaining - Billable"
+                                        name="hoursRemainingBillable" value={hoursRemainingBillable}
+                                        onchange={handleHoursRemainingBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Projected Hours Remaining - Billable -->
+                                    <lightning-input type="number" label="Projected Hours Remaining - Billable"
+                                        name="projectedHoursRemainingBillable" value={projectedHoursRemainingBillable}
+                                        onchange={handleProjectedHoursRemainingBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Projected Total Hours - Billable -->
+                                    <lightning-input type="number" label="Projected Total Hours - Billable"
+                                        name="projectedTotalHoursBillable" value={projectedTotalHoursBillable}
+                                        onchange={handleProjectedTotalHoursBillableChange}>
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <!-- Hours Scheduled - Non Billable -->
+                                    <lightning-input type="number" label="Hours Scheduled - Non Billable"
+                                        name="hoursScheduledNonBillable" value={hoursScheduledNonBillable}
+                                        onchange={handleHoursScheduledNonBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Hours Completed - Non Billable -->
+                                    <lightning-input type="number" label="Hours Completed - Non Billable"
+                                        name="hoursCompletedNonBillable" value={hoursCompletedNonBillable}
+                                        onchange={handleHoursCompletedNonBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Hours Remaining - Non Billable -->
+                                    <lightning-input type="number" label="Hours Remaining - Non Billable"
+                                        name="hoursRemainingNonBillable" value={hoursRemainingNonBillable}
+                                        onchange={handleHoursRemainingNonBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Projected Hours Remaining - Non Billable -->
+                                    <lightning-input type="number" label="Projected Hours Remaining - Non Billable"
+                                        name="projectedHoursRemainingNonBillable"
+                                        value={projectedHoursRemainingNonBillable}
+                                        onchange={handleProjectedHoursRemainingNonBillableChange}>
+                                    </lightning-input>
+
+                                    <!-- Projected Total Hours - Non Billable -->
+                                    <lightning-input type="number" label="Projected Total Hours - Non Billable"
+                                        name="projectedTotalHoursNonBillable" value={projectedTotalHoursNonBillable}
+                                        onchange={handleProjectedTotalHoursNonBillableChange}>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-card>
+
+                    <!-- Financial Information Section -->
+                    <lightning-card title="Financial Information" class="slds-m-top_medium">
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <!-- Left Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <!-- Hours Scheduled Value (Billable) -->
+                                    <lightning-input type="number" label="Hours Scheduled Value (Billable)"
+                                        name="hoursScheduledValueBillable" value={hoursScheduledValueBillable}
+                                        onchange={handleHoursScheduledvalueBillableChange} formatter="currency">
+                                    </lightning-input>
+
+                                    <!-- Hours Completed Value (Billable) -->
+                                    <lightning-input type="number" label="Hours Completed Value (Billable)"
+                                        name="hoursCompletedValueBillable" value={hoursCompletedValueBillable}
+                                        onchange={handleHoursCompletedValueBillableChange} formatter="currency">
+                                    </lightning-input>
+
+                                    <!-- Hours Remaining Value (Billable) -->
+                                    <lightning-input type="number" label="Hours Remaining Value (Billable)"
+                                        name="hoursRemainingValueBillable" value={hoursRemainingValueBillable}
+                                        onchange={handleHoursRemainingValueBillableChange} formatter="currency">
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <!-- Hours Scheduled Value (Cost) -->
+                                    <lightning-input type="number" label="Hours Scheduled Value (Cost)"
+                                        name="hoursScheduledValueCost" value={hoursScheduledValueCost}
+                                        onchange={handleHoursScheduledValueCostChange} formatter="currency">
+                                    </lightning-input>
+
+                                    <!-- Hours Completed Value (Cost) -->
+                                    <lightning-input type="number" label="Hours Completed Value (Cost)"
+                                        name="hoursCompletedValueCost" value={hoursCompletedValueCost}
+                                        onchange={handleHoursCompletedValueCostChange} formatter="currency">
+                                    </lightning-input>
+
+                                    <!-- Hours Remaining Value (Cost) -->
+                                    <lightning-input type="number" label="Hours Remaining Value (Cost)"
+                                        name="hoursRemainingValueCost" value={hoursRemainingValueCost}
+                                        onchange={handleHoursRemainingValueCostChange} formatter="currency">
+                                    </lightning-input>
+                                </div>
+                            </div>
+
+                            <!-- Objectives - Full Width Rich Text Editor -->
+                            <div class="slds-m-top_medium">
+                                <lightning-input-rich-text label="Objectives" name="objectives" value={objectives}
+                                    onchange={handleObjectivesChange}
+                                    formats="font,size,bold,italic,underline,strike,list,indent,align,link,image"
+                                    placeholder="Enter objectives...">
+                                </lightning-input-rich-text>
+                            </div>
+
+                            <!-- Program Notes - Full Width Rich Text Editor -->
+                            <div class="slds-m-top_medium">
+                                <lightning-input-rich-text label="Program Notes" name="programNotes"
+                                    value={programNotes} onchange={handleProgramNotesChange}
+                                    formats="font,size,bold,italic,underline,strike,list,indent,align,link,image"
+                                    placeholder="Enter program notes...">
+                                </lightning-input-rich-text>
+                            </div>
+                        </div>
+                    </lightning-card>
+
+                    <!-- System Information Section -->
+                    <lightning-card title="System Information" class="slds-m-top_medium">
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <!-- Empty Left Column for alignment -->
+                                <div class="slds-col slds-size_1-of-2">
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <!-- Gantt Sort Order -->
+                                    <lightning-input type="number" label="Gantt Sort Order" name="ganttSortOrder"
+                                        value={ganttSortOrder} onchange={handleGanttSortOrderChange}>
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer custom-footer">
+                    <div class="slds-button-group" role="group">
+                        <lightning-button label="Cancel" onclick={closeModal}>
+                        </lightning-button>
+
+                        <lightning-button variant="brand" label="Save & New" onclick={handleSaveAndNew}>
+                        </lightning-button>
+
+                        <lightning-button variant="brand" label="Save" onclick={handleSave}>
+                        </lightning-button>
+                    </div>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

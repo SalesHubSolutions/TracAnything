@@ -1,0 +1,246 @@
+<template>
+    <!-- Row 1 -->
+    <div class="slds-grid slds-wrap slds-gutters">
+        <!-- Project Overview Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card-container">
+                <div class="icon-wrapper icon-purple">
+                    <lightning-icon icon-name="standard:environment_hub" alternative-text="Project Overview" size="medium">
+                    </lightning-icon>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h2 class="card-title">Project Overview</h2>
+                        <p class="card-description">
+                            Get a 360-degree view across your entire project
+                        </p>
+                        <div class="search-container">
+                            <lightning-icon icon-name="standard:environment_hub" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-left">
+                            </lightning-icon>
+                            <lightning-input 
+                                type="search" 
+                                placeholder="Search Projects..."
+                                variant="standard"
+                                class="search-input"
+                                value={projectSearchTerm}
+                                onchange={handleProjectSearch}>
+                            </lightning-input>
+                            <lightning-icon icon-name="utility:search" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-right">
+                            </lightning-icon>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <lightning-button variant="brand" label="View Project" onclick={handleViewProject}
+                            class="card-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Program Planner Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card-container">
+                <div class="icon-wrapper icon-pink">
+                    <lightning-icon icon-name="standard:orders" alternative-text="Program Planner" size="medium">
+                    </lightning-icon>
+                </div>
+                <div class="card card-active">
+                    <div class="card-content">
+                        <h2 class="card-title">Program Planner</h2>
+                        <p class="card-description">
+                            Build out the Requirements of a Program and assign them to related Projects
+                        </p>
+                        <div class="search-container">
+                            <lightning-icon icon-name="standard:orders" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-left">
+                            </lightning-icon>
+                            <lightning-input 
+                                type="search" 
+                                placeholder="Search Programs..."
+                                variant="standard"
+                                class="search-input"
+                                value={programSearchTerm}
+                                onchange={handleProgramSearch}>
+                            </lightning-input>
+                            <lightning-icon icon-name="utility:search" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-right">
+                            </lightning-icon>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <lightning-button variant="brand" label="View Planner" onclick={handleViewPlanner}
+                            class="card-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Board Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card-container">
+                <div class="icon-wrapper icon-green">
+                    <lightning-icon icon-name="standard:user_role" alternative-text="Story Board" size="medium">
+                    </lightning-icon>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h2 class="card-title">Story Board</h2>
+                        <p class="card-description">
+                            Build User Stories and assign them to Requirements within Programs
+                        </p>
+                        <div class="search-container">
+                            <lightning-icon icon-name="standard:user_role" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-left">
+                            </lightning-icon>
+                            <lightning-input 
+                                type="search" 
+                                placeholder="Search Programs..."
+                                variant="standard"
+                                class="search-input"
+                                value={storySearchTerm}
+                                onchange={handleStorySearch}>
+                            </lightning-input>
+                            <lightning-icon icon-name="utility:search" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-right">
+                            </lightning-icon>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <lightning-button variant="brand" label="View Story Board" onclick={handleViewStoryBoard}
+                            class="card-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+        <!-- Project Builder Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card-container">
+                <div class="icon-wrapper icon-purple">
+                    <lightning-icon icon-name="standard:environment_hub" alternative-text="Project Builder" size="medium">
+                    </lightning-icon>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h2 class="card-title">Project Builder</h2>
+                        <p class="card-description">
+                            Quickly convert Program Requirements into Actions on a Project
+                        </p>
+                        <div class="search-container">
+                            <lightning-icon icon-name="standard:environment_hub" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-left">
+                            </lightning-icon>
+                            <lightning-input 
+                                type="search" 
+                                placeholder="Search Projects..."
+                                variant="standard"
+                                class="search-input"
+                                value={builderSearchTerm}
+                                onchange={handleBuilderSearch}>
+                            </lightning-input>
+                            <lightning-icon icon-name="utility:search" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-right">
+                            </lightning-icon>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <lightning-button variant="brand" label="View Builder" onclick={handleViewBuilder}
+                            class="card-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gantt Chart Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card-container">
+                <div class="icon-wrapper icon-blue">
+                    <lightning-icon icon-name="standard:scheduling_policy" alternative-text="Gantt Chart" size="medium">
+                    </lightning-icon>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h2 class="card-title">Gantt Chart</h2>
+                        <p class="card-description">
+                            Use the Gantt Chart to view your project(s), reschedule timelines or build out new milestones and actions
+                        </p>
+                        <div class="search-container">
+                            <lightning-icon icon-name="standard:environment_hub" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-left">
+                            </lightning-icon>
+                            <lightning-input 
+                                type="search" 
+                                placeholder="Search Projects..."
+                                variant="standard"
+                                class="search-input"
+                                value={ganttSearchTerm}
+                                onchange={handleGanttSearch}>
+                            </lightning-input>
+                            <lightning-icon icon-name="utility:search" 
+                                          alternative-text="Search" 
+                                          size="x-small"
+                                          class="search-icon-right">
+                            </lightning-icon>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <lightning-button variant="brand" label="View Gantt Chart" onclick={handleViewGanttChart}
+                            class="card-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resource Planner Card -->
+        <div class="slds-col slds-large-size_4-of-12 slds-medium-size_6-of-12 slds-size_1-of-1">
+            <div class="card-container">
+                <div class="icon-wrapper icon-blue-light">
+                    <lightning-icon icon-name="standard:groups" alternative-text="Resource Planner" size="medium">
+                    </lightning-icon>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h2 class="card-title">Resource Planner</h2>
+                        <p class="card-description">
+                            View Resource Allocations for your project resources, including Role Forecasts, Actions, and Holidays
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <lightning-button variant="brand" label="View Planner" onclick={handleViewResourcePlanner}
+                            class="card-button">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</template>

@@ -1,0 +1,168 @@
+/* ================= SPINNER ================= */
+
+.spinner-container{
+    height:300px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+/* ================= KPI STRIP ================= */
+
+/* .kpi-container{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:20px;
+    padding:20px;
+}
+
+.kpi-card{
+    border-radius:14px;
+    padding:24px;
+    color:#ffffff;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    transition: transform .2s ease;
+}
+
+.kpi-card:hover{
+    transform: translateY(-4px);
+}
+
+.kpi-card p{
+    font-size:14px;
+    opacity:.9;
+    margin-bottom:8px;
+}
+
+.kpi-card h1{
+    font-size:28px;
+    font-weight:700;
+} */
+
+/* KPI Cards */
+/* KPI Cards */
+.kpi-card {
+    padding: 1rem;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.kpi-card p {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.kpi-card h1 {
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Chart Container - CRITICAL */
+.chart-container{
+    position: relative;
+    height: 420px;      /* INCREASED */
+    min-height: 420px;  /* INCREASED */
+    width: 100%;
+    background: #f4f6f9;
+    display: block;     /* CRITICAL */
+}
+canvas {
+    width: 100% !important;   /* FORCE FULL WIDTH */
+    height: 100% !important;  /* FORCE FULL HEIGHT */
+}
+
+/* canvas {
+    display: block;
+} */
+
+
+
+/* COLORS — Executive Palette */
+
+.revenue{
+    background: linear-gradient(135deg, #5B9BD5, #4472C4);
+}
+
+.profit{
+    background: linear-gradient(135deg, #70AD47, #548235);
+}
+
+.expense{
+    background: linear-gradient(135deg, #ED7D31, #C55A11);
+}
+
+.net{
+    background: linear-gradient(135deg, #A5A5A5, #7F7F7F);
+}
+
+
+
+/* ================= CHART GRID ================= */
+
+.chart-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:24px;
+    padding:20px;
+}
+
+.chart-box{
+    height:380px;
+    padding:10px;
+}
+
+
+
+/* ================= TABLE ================= */
+
+.table-wrapper{
+    padding:20px;
+}
+
+.datatable-scroll {
+    border: 1px solid #dddbda; /* Salesforce light border */
+    border-radius: 6px;
+}
+
+.arrow-up {
+    color: #2ecc71;  /* green */
+    font-size: 22px;
+    margin-left: 8px;
+}
+
+.arrow-down {
+    color: #e74c3c;  /* red */
+    font-size: 22px;
+    margin-left: 8px;
+}
+
+.neutral-arrow {
+    color: #cccccc;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:1200px){
+
+    .kpi-container{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:600px){
+
+    .kpi-container{
+        grid-template-columns: 1fr;
+    }
+}

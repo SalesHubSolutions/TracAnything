@@ -1,0 +1,250 @@
+/* Container for icon + card */
+.card-container {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 20px;
+    min-height: 280px;
+}
+
+/* Icon wrapper - positioned outside on the left - extends full height */
+.icon-wrapper {
+    width: 64px;
+    min-width: 64px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    padding-top: 24px;
+}
+
+/* Icon color variations */
+.icon-purple {
+    background: linear-gradient(180deg, #b87ee0 0%, #9b6bc7 100%);
+}
+
+.icon-pink {
+    background: linear-gradient(180deg, #e4076e 0%, #c7055d 100%);
+}
+
+.icon-green {
+    background: linear-gradient(180deg, #5dd17e 0%, #4db86a 100%);
+}
+
+.icon-blue {
+    background: linear-gradient(180deg, #2b9fe4 0%, #1b88c9 100%);
+}
+
+.icon-blue-light {
+    background: linear-gradient(180deg, #4db4e8 0%, #3ba0d4 100%);
+}
+
+.icon-wrapper lightning-icon {
+    --slds-c-icon-color-foreground-default: white;
+}
+
+/* Card styling */
+.card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #c9c9c9;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: -12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Active card with blue border */
+.card-active {
+    border: 2px solid #1589ee;
+    box-shadow: 0 2px 8px rgba(21, 137, 238, 0.25);
+}
+
+.card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
+}
+
+/* Card content area */
+.card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 400;
+    color: #080707;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+}
+
+.card-description {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.6;
+    margin: 0 0 12px 0;
+}
+
+/* Search container */
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.search-icon-left {
+    position: absolute;
+    left: 10px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.search-icon-left lightning-icon {
+    --slds-c-icon-color-foreground-default: #1589ee;
+}
+
+.search-icon-right {
+    position: absolute;
+    right: 10px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.search-icon-right lightning-icon {
+    --slds-c-icon-color-foreground-default: #a8a8a8;
+}
+
+/* Override lightning-input styles */
+.search-input {
+    width: 100%;
+}
+
+.search-input input {
+    padding-left: 36px !important;
+    height: 38px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #666666;
+    background-color: #ffffff;
+}
+
+.search-input input::placeholder {
+    color: #a8a8a8;
+    font-size: 13px;
+}
+
+.search-input input:focus {
+    border-color: #1589ee;
+    box-shadow: 0 0 0 1px #1589ee;
+    outline: none;
+}
+
+/* Card footer with button */
+.card-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.card-button {
+    min-width: 150px;
+}
+
+/* Override button styling to green */
+.card-footer lightning-button {
+    --slds-c-button-brand-color-background: #4a7729;
+    --slds-c-button-brand-color-background-hover: #3d6322;
+    --slds-c-button-brand-color-background-active: #3d6322;
+    --slds-c-button-brand-color-border: #4a7729;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .card-container {
+        min-height: 260px;
+    }
+    
+    .icon-wrapper {
+        width: 60px;
+        min-width: 60px;
+        padding-top: 22px;
+    }
+    
+    .card {
+        padding: 22px;
+        margin-left: -11px;
+    }
+    
+    .card-title {
+        font-size: 19px;
+    }
+    
+    .search-input input {
+        height: 36px;
+        padding-left: 34px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-container {
+        margin-bottom: 16px;
+        min-height: 240px;
+    }
+    
+    .icon-wrapper {
+        width: 56px;
+        min-width: 56px;
+        padding-top: 20px;
+        border-radius: 10px;
+    }
+    
+    .card {
+        padding: 20px;
+        margin-left: -10px;
+        border-radius: 10px;
+    }
+    
+    .card-title {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+    
+    .card-description {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+    
+    .card-content {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .card-button {
+        min-width: 130px;
+    }
+    
+    .search-icon-left {
+        left: 9px;
+    }
+    
+    .search-input input {
+        height: 34px;
+        padding-left: 32px !important;
+        font-size: 12px;
+    }
+}
