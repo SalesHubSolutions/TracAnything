@@ -1,0 +1,85 @@
+<template>
+<lightning-card title="FP&A Planning Simulator" icon-name="standard:forecasting">
+ 
+        <!-- DRIVER SECTION -->
+<div class="slds-p-around_medium slds-box slds-theme_default">
+<h2 class="slds-text-heading_small">Drivers</h2>
+ 
+            <lightning-input label="Starting Revenue"
+                             type="number"
+                             value={baseRevenue}
+                             onchange={handleRevenueChange}>
+</lightning-input>
+ 
+            <lightning-input label="Monthly Growth %"
+                             type="number"
+                             value={growthRate}
+                             onchange={handleGrowthChange}>
+</lightning-input>
+ 
+            <lightning-input label="Expense Ratio %"
+                             type="number"
+                             value={expenseRatio}
+                             onchange={handleExpenseChange}>
+</lightning-input>
+ 
+            <lightning-button label="Generate Forecast"
+                              variant="brand"
+                              class="slds-m-top_medium"
+                              onclick={generateForecast}>
+</lightning-button>
+</div>
+ 
+        <!-- SCENARIO SECTION -->
+<div class="slds-p-around_medium slds-box slds-theme_shade slds-m-top_medium">
+<h2 class="slds-text-heading_small">Budget Scenario</h2>
+ 
+            <lightning-combobox label="Select Scenario"
+                                value={selectedScenario}
+                                options={scenarioOptions}
+                                onchange={handleScenarioChange}>
+</lightning-combobox>
+ 
+            <lightning-button label="Finalize Budget"
+                              variant="success"
+                              class="slds-m-top_medium"
+                              onclick={finalizeBudget}>
+</lightning-button>
+</div>
+ 
+        <!-- TABLE -->
+<div class="slds-p-around_medium">
+<template if:true={forecastData.length}>
+<table class="slds-table slds-table_cell-buffer slds-table_bordered">
+<thead>
+<tr>
+<th>Month</th>
+<th>Revenue</th>
+<th>Expense</th>
+<th>Profit</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<template for:each={forecastData} for:item="row">
+<tr key={row.month}>
+<td>{row.month}</td>
+<td>{row.revenue}</td>
+<td>{row.expense}</td>
+<td>{row.profit}</td>
+<td>{row.type}</td>
+</tr>
+</template>
+</tbody>
+</table>
+</template>
+</div>
+ 
+        <template if:true={finalizedVersion}>
+<div class="slds-p-around_medium slds-text-color_success">
+                ✅ Final Budget Version: {finalizedVersion}
+</div>
+</template>
+ 
+    </lightning-card>
+</template>

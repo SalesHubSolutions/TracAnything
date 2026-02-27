@@ -1,0 +1,169 @@
+<template>
+    <div class="sc-wrapper">
+
+        <!-- ══════════════════════════════════════════
+             SCENARIOS TABLE CARD
+        ══════════════════════════════════════════ -->
+        <div class="sc-card slds-m-bottom_medium">
+
+            <!-- Card Header -->
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center sc-card-header">
+                <div>
+                    <div class="sc-card-title">What-If Scenarios</div>
+                    <div class="sc-card-sub">Compare different planning scenarios and their impact</div>
+                </div>
+                <button class="sc-new-btn" onclick={handleNewScenario}>
+                    <lightning-icon icon-name="utility:add" size="xx-small" class="sc-new-btn-icon"></lightning-icon>
+                    New Scenario
+                </button>
+            </div>
+
+            <!-- New Scenario Inline Form -->
+            <template if:true={showNewForm}>
+                <div class="sc-new-form">
+                    <div class="sc-new-form-title">New Scenario</div>
+                    <div class="slds-grid slds-wrap" style="gap:12px; margin-top:10px;">
+                        <div style="flex:2; min-width:160px;">
+                            <label class="sc-form-label">Scenario Name *</label>
+                            <input type="text" class="slds-input sc-input"
+                                   value={newScenario.name}
+                                   data-field="name"
+                                   onchange={handleFormFieldChange}
+                                   placeholder="e.g. Optimistic Growth" />
+                        </div>
+                        <div style="min-width:100px;">
+                            <label class="sc-form-label">Rev Growth (%)</label>
+                            <input type="number" class="slds-input sc-input"
+                                   value={newScenario.revGrowth}
+                                   data-field="revGrowth"
+                                   onchange={handleFormFieldChange}
+                                   placeholder="0" />
+                        </div>
+                        <div style="min-width:100px;">
+                            <label class="sc-form-label">Cost Growth (%)</label>
+                            <input type="number" class="slds-input sc-input"
+                                   value={newScenario.costGrowth}
+                                   data-field="costGrowth"
+                                   onchange={handleFormFieldChange}
+                                   placeholder="0" />
+                        </div>
+                        <div style="min-width:110px;">
+                            <label class="sc-form-label">Base Revenue ($)</label>
+                            <input type="number" class="slds-input sc-input"
+                                   value={newScenario.baseRevenue}
+                                   data-field="baseRevenue"
+                                   onchange={handleFormFieldChange}
+                                   placeholder="5000000" />
+                        </div>
+                        <div style="min-width:110px;">
+                            <label class="sc-form-label">Base Cost ($)</label>
+                            <input type="number" class="slds-input sc-input"
+                                   value={newScenario.baseCost}
+                                   data-field="baseCost"
+                                   onchange={handleFormFieldChange}
+                                   placeholder="3500000" />
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-grid_align-end" style="gap:8px; margin-top:12px;">
+                        <button class="slds-button slds-button_neutral slds-button_small" onclick={handleCancelForm}>Cancel</button>
+                        <button class="slds-button slds-button_brand slds-button_small" onclick={handleSaveScenario}>Save Scenario</button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Scenarios Table -->
+            <div class="sc-table-wrapper">
+                <table class="sc-table">
+                    <thead>
+                        <tr>
+                            <th class="sc-th sc-th-name">Scenario Name</th>
+                            <th class="sc-th sc-th-num">Rev Growth</th>
+                            <th class="sc-th sc-th-num">Cost Growth</th>
+                            <th class="sc-th sc-th-num">Margin &#916;</th>
+                            <th class="sc-th sc-th-num">Proj. Revenue</th>
+                            <th class="sc-th sc-th-num">Proj. Profit</th>
+                            <th class="sc-th sc-th-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={scenarios} for:item="sc">
+                            <tr key={sc.id} class={sc.rowClass}>
+                                <td class="sc-td sc-td-name">
+                                    <div class="slds-grid slds-grid_vertical-align-center" style="gap:8px;">
+                                        <span class="sc-name">{sc.name}</span>
+                                        <template if:true={sc.isActive}>
+                                            <span class="sc-active-badge">Active</span>
+                                        </template>
+                                    </div>
+                                </td>
+                                <td class="sc-td sc-td-num">
+                                    <span class={sc.revGrowthClass}>{sc.revGrowthLabel}</span>
+                                </td>
+                                <td class="sc-td sc-td-num">
+                                    <span class={sc.costGrowthClass}>{sc.costGrowthLabel}</span>
+                                </td>
+                                <td class="sc-td sc-td-num">
+                                    <span class={sc.marginClass}>{sc.marginLabel}</span>
+                                </td>
+                                <td class="sc-td sc-td-num">
+                                    <span class="sc-value">{sc.projRevenueLabel}</span>
+                                </td>
+                                <td class="sc-td sc-td-num">
+                                    <span class="sc-value">{sc.projProfitLabel}</span>
+                                </td>
+                                <td class="sc-td sc-td-actions">
+                                    <div class="slds-grid slds-grid_vertical-align-center" style="gap:6px;">
+                                        <template if:false={sc.isActive}>
+                                            <button class="sc-icon-btn sc-icon-btn_run"
+                                                    title="Set as Active"
+                                                    data-id={sc.id}
+                                                    onclick={handleSetActive}>
+                                                <lightning-icon icon-name="utility:play" size="xx-small"></lightning-icon>
+                                            </button>
+                                        </template>
+                                        <button class="sc-icon-btn"
+                                                title="Clone Scenario"
+                                                data-id={sc.id}
+                                                onclick={handleClone}>
+                                            <lightning-icon icon-name="utility:copy" size="xx-small"></lightning-icon>
+                                        </button>
+                                        <button class="sc-icon-btn sc-icon-btn_delete"
+                                                title="Delete Scenario"
+                                                data-id={sc.id}
+                                                onclick={handleDelete}>
+                                            <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             SCENARIO COMPARISON CHART CARD
+        ══════════════════════════════════════════ -->
+        <div class="sc-card">
+            <div class="sc-card-header" style="border-bottom:none; padding-bottom:4px;">
+                <div>
+                    <div class="sc-card-title">Scenario Comparison</div>
+                    <div class="sc-card-sub">Side-by-side comparison of key metrics across scenarios</div>
+                </div>
+            </div>
+            <div class="sc-canvas-wrapper">
+                <canvas lwc:ref="chartCanvas" class="sc-canvas"></canvas>
+            </div>
+            <div class="slds-grid slds-grid_align-center sc-chart-legend" style="gap:20px; flex-wrap:wrap; margin-top:14px;">
+                <template for:each={chartLegendItems} for:item="item">
+                    <div key={item.id} class="slds-grid slds-grid_vertical-align-center" style="gap:5px;">
+                        <span class="sc-legend-dot" style={item.dotStyle}></span>
+                        <span class="sc-legend-label">{item.label}</span>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+    </div>
+</template>

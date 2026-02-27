@@ -1,0 +1,249 @@
+<template>
+    <div class="slds-p-around_medium">
+
+        <!-- ══════════════════════════════════════════
+             PANEL HEADER
+        ══════════════════════════════════════════ -->
+        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-wrap slds-m-bottom_medium"
+             style="gap:10px;">
+            <div class="slds-grid slds-grid_vertical-align-center" style="gap:10px;">
+                <lightning-icon icon-name="utility:database" size="small"
+                    class="slds-text-color_default"></lightning-icon>
+                <h2 class="slds-text-heading_small" style="font-weight:700; font-size:16px;">
+                    Budget Drivers &amp; Data Sources ABCD
+                </h2>
+            </div>
+            <div class="slds-grid slds-grid_vertical-align-center" style="gap:8px;">
+                <button class="slds-button slds-button_neutral slds-button_small driver-btn-import"
+                        onclick={handleImportFromSalesforce}>
+                    <lightning-icon icon-name="utility:upload" size="xx-small"
+                        class="slds-m-right_xx-small"></lightning-icon>
+                    Import from Salesforce
+                </button>
+                <button class="slds-button slds-button_brand slds-button_small driver-btn-add"
+                        onclick={handleAddDriver}>
+                    <lightning-icon icon-name="utility:add" size="xx-small"
+                        class="slds-m-right_xx-small"></lightning-icon>
+                    Add Driver
+                </button>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             SUB-TAB PILL BAR
+        ══════════════════════════════════════════ -->
+        <div class="driver-subtab-bar slds-m-bottom_medium">
+            <template for:each={driverSubTabs} for:item="tab">
+                <button
+                    key={tab.value}
+                    class={tab.cssClass}
+                    data-tab={tab.value}
+                    onclick={handleDriverSubTabChange}>
+                    {tab.label}
+                </button>
+            </template>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             ADD DRIVER INLINE FORM
+        ══════════════════════════════════════════ -->
+        <template if:true={showAddDriverForm}>
+            <div class="driver-add-form slds-m-bottom_medium slds-box"
+                 style="border-radius:8px; padding:16px; background:#f8faff; border:1px solid #d0e3ff;">
+                <h3 class="slds-text-heading_x-small slds-m-bottom_small" style="font-weight:700;">
+                    New {activeDriverTabLabel} Driver
+                </h3>
+                <div class="slds-grid slds-wrap" style="gap:12px;">
+                    <div style="flex:1; min-width:180px;">
+                        <label class="slds-form-element__label" style="font-size:12px; font-weight:600;">
+                            Driver Name <span style="color:#c62828;">*</span>
+                        </label>
+                        <input type="text" class="slds-input slds-input_small"
+                               value={newDriver.name}
+                               data-field="name"
+                               onchange={handleNewDriverFieldChange}
+                               placeholder="e.g. Program Fee per Participant" />
+                    </div>
+                    <div style="min-width:140px;">
+                        <label class="slds-form-element__label" style="font-size:12px; font-weight:600;">Source</label>
+                        <lightning-combobox
+                            name="newDriverSource"
+                            label=""
+                            value={newDriver.source}
+                            options={driverSourceOptions}
+                            onchange={handleNewDriverSourceChange}
+                            variant="label-hidden"
+                            placeholder="Select Source">
+                        </lightning-combobox>
+                    </div>
+                    <div style="flex:1; min-width:160px;">
+                        <label class="slds-form-element__label" style="font-size:12px; font-weight:600;">Data Source</label>
+                        <input type="text" class="slds-input slds-input_small"
+                               value={newDriver.dataSource}
+                               data-field="dataSource"
+                               onchange={handleNewDriverFieldChange}
+                               placeholder="e.g. Pricing Strategy" />
+                    </div>
+                    <div style="min-width:120px;">
+                        <label class="slds-form-element__label" style="font-size:12px; font-weight:600;">Current Value</label>
+                        <input type="number" class="slds-input slds-input_small"
+                               value={newDriver.currentValue}
+                               data-field="currentValue"
+                               onchange={handleNewDriverFieldChange}
+                               placeholder="0" />
+                    </div>
+                    <div style="min-width:110px;">
+                        <label class="slds-form-element__label" style="font-size:12px; font-weight:600;">Growth Rate (%)</label>
+                        <input type="number" class="slds-input slds-input_small"
+                               value={newDriver.growthRate}
+                               data-field="growthRate"
+                               onchange={handleNewDriverFieldChange}
+                               placeholder="0" />
+                    </div>
+                </div>
+                <div class="slds-grid slds-grid_align-end slds-m-top_small" style="gap:8px;">
+                    <button class="slds-button slds-button_neutral slds-button_small"
+                            onclick={handleCancelAddDriver}>Cancel</button>
+                    <button class="slds-button slds-button_brand slds-button_small"
+                            onclick={handleSaveNewDriver}>Save Driver</button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ══════════════════════════════════════════
+             DRIVERS TABLE
+        ══════════════════════════════════════════ -->
+        <div class="driver-table-wrapper">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered driver-table">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col" class="slds-text-title_caps driver-col-name">
+                            <div class="slds-truncate">Driver Name</div>
+                        </th>
+                        <th scope="col" class="slds-text-title_caps driver-col-source">
+                            <div class="slds-truncate">Source</div>
+                        </th>
+                        <th scope="col" class="slds-text-title_caps driver-col-datasource">
+                            <div class="slds-truncate">Data Source</div>
+                        </th>
+                        <th scope="col" class="slds-text-title_caps driver-col-current">
+                            <div class="slds-truncate">Current Value</div>
+                        </th>
+                        <th scope="col" class="slds-text-title_caps driver-col-growth">
+                            <div class="slds-truncate">Growth Rate</div>
+                        </th>
+                        <th scope="col" class="slds-text-title_caps driver-col-input">
+                            <div class="slds-truncate">Input Value</div>
+                        </th>
+                        <th scope="col" class="slds-text-title_caps driver-col-actions">
+                            <div class="slds-truncate"></div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template if:true={hasActiveDriverRows}>
+                        <template for:each={activeDriverRows} for:item="driver">
+                            <tr key={driver.id} class="slds-hint-parent driver-row">
+
+                                <!-- Driver Name -->
+                                <td class="driver-col-name">
+                                    <div class="slds-grid slds-grid_vertical-align-center" style="gap:8px;">
+                                        <lightning-icon icon-name="utility:currency"
+                                            size="xx-small"
+                                            style="color:#2e7d32; flex-shrink:0;">
+                                        </lightning-icon>
+                                        <span style="font-weight:600; font-size:13px;">{driver.name}</span>
+                                    </div>
+                                </td>
+
+                                <!-- Source Badge -->
+                                <td class="driver-col-source">
+                                    <span class={driver.sourceBadgeClass}>{driver.source}</span>
+                                </td>
+
+                                <!-- Data Source -->
+                                <td class="driver-col-datasource">
+                                    <span class="slds-text-body_small slds-text-color_weak">{driver.dataSource}</span>
+                                </td>
+
+                                <!-- Current Value -->
+                                <td class="driver-col-current">
+                                    <div class="slds-grid slds-grid_align-end slds-grid_vertical-align-center" style="gap:4px;">
+                                        <span style="font-weight:600; font-size:13px;">{driver.formattedCurrentValue}</span>
+                                        <span class="slds-text-color_weak" style="font-size:12px;">$</span>
+                                    </div>
+                                </td>
+
+                                <!-- Growth Rate -->
+                                <td class="driver-col-growth">
+                                    <span class={driver.growthClass} style="font-weight:700; font-size:13px;">
+                                        {driver.formattedGrowthRate}
+                                    </span>
+                                </td>
+
+                                <!-- Input Value (editable) -->
+                                <td class="driver-col-input">
+                                    <div class="slds-grid slds-grid_vertical-align-center driver-input-wrapper">
+                                        <input
+                                            type="number"
+                                            class="slds-input driver-input"
+                                            value={driver.inputValue}
+                                            data-id={driver.id}
+                                            onchange={handleDriverInputChange}
+                                            placeholder="0" />
+                                        <span class="driver-input-suffix">$</span>
+                                    </div>
+                                </td>
+
+                                <!-- Row Actions -->
+                                <td class="driver-col-actions">
+                                    <button class="slds-button slds-button_icon slds-button_icon-border-filled slds-button_icon-xx-small"
+                                            title="Delete Driver"
+                                            data-id={driver.id}
+                                            onclick={handleDeleteDriver}>
+                                        <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon>
+                                    </button>
+                                </td>
+
+                            </tr>
+                        </template>
+                    </template>
+
+                    <!-- Empty State -->
+                    <template if:false={hasActiveDriverRows}>
+                        <tr>
+                            <td colspan="7">
+                                <div class="driver-empty-state">
+                                    <lightning-icon icon-name="utility:database" size="medium"
+                                        class="slds-text-color_weak slds-m-bottom_small"></lightning-icon>
+                                    <p class="slds-text-body_regular slds-text-color_weak">
+                                        No {activeDriverTabLabel} drivers yet.
+                                        Click <strong>+ Add Driver</strong> to create one.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             FOOTER SUMMARY
+        ══════════════════════════════════════════ -->
+        <template if:true={hasActiveDriverRows}>
+            <div class="driver-footer slds-grid slds-grid_align-spread slds-m-top_small">
+                <span class="slds-text-body_small slds-text-color_weak">
+                    {activeDriverRows.length} driver(s) in {activeDriverTabLabel}
+                </span>
+                <button class="slds-button slds-button_neutral slds-button_x-small"
+                        onclick={handleApplyTobudget}>
+                    <lightning-icon icon-name="utility:sync" size="xx-small"
+                        class="slds-m-right_xx-small"></lightning-icon>
+                    Apply to Budget
+                </button>
+            </div>
+        </template>
+
+    </div>
+</template>

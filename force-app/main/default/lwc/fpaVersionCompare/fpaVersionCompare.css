@@ -1,0 +1,227 @@
+/* ============================================================
+   fpaversioncompare – Component CSS
+   ============================================================ */
+
+.vc-wrapper {
+    padding: 4px 0;
+}
+
+/* ── Card ── */
+.vc-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px 24px;
+}
+
+/* ── Header ── */
+.vc-header {
+    margin-bottom: 20px;
+}
+
+.vc-header-icon {
+    color: #374151;
+}
+
+.vc-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.01em;
+}
+
+/* ── Version pills ── */
+.vc-version-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vc-version-pill_grey {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.vc-version-pill_green {
+    background: #059669;
+    color: #fff;
+    border: none;
+}
+
+.vc-version-sep {
+    font-size: 16px;
+    color: #9ca3af;
+    font-weight: 300;
+}
+
+/* ── KPI row ── */
+.vc-kpi-row {
+    padding: 20px 0 20px;
+    border-top: 1px solid #f3f4f6;
+    border-bottom: 1px solid #f3f4f6;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.vc-kpi-cell {
+    flex: 1;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.vc-kpi-cell_border {
+    border-right: 1px solid #f3f4f6;
+}
+
+.vc-kpi-label {
+    font-size: 12px;
+    color: #9ca3af;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.vc-kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+/* ── Total change KPI ── */
+.vc-kpi-change {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.vc-trend-icon {
+    color: #059669;
+}
+
+.vc-change-amount {
+    font-size: 26px;
+    font-weight: 700;
+    color: #059669;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.vc-change-pct {
+    font-size: 13px;
+    color: #059669;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ── Table wrapper ── */
+.vc-table-wrapper {
+    overflow-x: auto;
+    border-top: 1px solid #f3f4f6;
+}
+
+/* ── Table ── */
+.vc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.vc-th {
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    border-bottom: 1px solid #f3f4f6;
+    white-space: nowrap;
+}
+
+.vc-th-name { text-align: left; min-width: 200px; }
+.vc-th-num  { text-align: right; min-width: 110px; }
+
+/* ── Rows ── */
+.vc-row {
+    border-bottom: 1px solid #f9fafb;
+    transition: background 0.1s;
+}
+
+.vc-row:hover {
+    background: #f9fafb;
+}
+
+.vc-row:last-child {
+    border-bottom: none;
+}
+
+/* ── Cells ── */
+.vc-td {
+    padding: 14px 16px;
+    vertical-align: middle;
+}
+
+.vc-td-name { text-align: left; }
+.vc-td-num  { text-align: right; }
+
+.vc-td-name {
+    font-weight: 500;
+    color: #111827;
+    font-size: 13px;
+}
+
+.vc-value {
+    color: #374151;
+    font-size: 13px;
+}
+
+/* ── Change cell ── */
+.vc-row-trend-icon {
+    color: #059669;
+    flex-shrink: 0;
+}
+
+.vc-change-cell {
+    color: #059669;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* ── % Change badge ── */
+.vc-pct-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #059669;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ── Key Changes Summary box ── */
+.vc-summary-box {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    padding: 16px 20px;
+}
+
+.vc-summary-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.vc-summary-bullet {
+    font-size: 12px;
+    color: #374151;
+    line-height: 1.8;
+}

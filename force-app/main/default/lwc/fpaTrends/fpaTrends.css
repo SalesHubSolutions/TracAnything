@@ -1,0 +1,109 @@
+/* ============================================================
+   fpatrends – Component CSS
+   ============================================================ */
+
+.tr-wrapper {
+    padding: 4px 0;
+}
+
+/* ── Card ── */
+.tr-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px 24px 18px;
+}
+
+/* ── Card Header ── */
+.tr-card-header {
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.tr-header-icon {
+    color: #374151;
+    flex-shrink: 0;
+}
+
+.tr-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.01em;
+}
+
+/* ── Period pill bar ── */
+.tr-pill-bar {
+    display: flex;
+    gap: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.tr-pill {
+    padding: 7px 28px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    background: #fff;
+    border: none;
+    border-right: 1px solid #e5e7eb;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+    white-space: nowrap;
+}
+
+.tr-pill:last-child {
+    border-right: none;
+}
+
+.tr-pill:hover {
+    background: #f9fafb;
+    color: #374151;
+}
+
+.tr-pill_active {
+    background: #f3f4f6;
+    color: #111827;
+    font-weight: 700;
+}
+
+/* ── Canvas wrapper ── */
+.tr-canvas-wrapper {
+    position: relative;
+    height: 320px;
+    width: 100%;
+}
+
+.tr-canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ── Legend ── */
+.tr-legend {
+    padding-top: 4px;
+}
+
+.tr-legend-line {
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.tr-legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.tr-legend-label {
+    font-size: 12px;
+    font-weight: 500;
+}

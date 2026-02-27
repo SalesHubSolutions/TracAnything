@@ -1,0 +1,213 @@
+<template>
+    <div class="slds-p-around_medium">
+
+        <!-- ═══════════════════════════════════════════════
+             CARD 1 : Filters
+        ═══════════════════════════════════════════════ -->
+        <lightning-card title="FP&A Forecast Configurator" icon-name="utility:chart">
+            <div class="slds-p-around_medium">
+                <div class="slds-grid slds-gutters slds-wrap slds-grid_align-spread">
+
+                    <!-- Budget Combobox -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_x-small">
+                        <lightning-combobox
+                            name="budget"
+                            label="Budget"
+                            placeholder="Select Budget"
+                            value={selectedBudget}
+                            options={budgetOptions}
+                            onchange={handleBudgetChange}
+                            class="slds-m-bottom_small">
+                        </lightning-combobox>
+                    </div>
+
+                    <!-- Driver Combobox -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_x-small">
+                        <lightning-combobox
+                            name="driver"
+                            label="Driver"
+                            placeholder="Select Driver"
+                            value={selectedDriver}
+                            options={driverOptions}
+                            onchange={handleDriverChange}
+                            class="slds-m-bottom_small">
+                        </lightning-combobox>
+                    </div>
+
+                    <!-- Scenario Combobox -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_x-small">
+                        <lightning-combobox
+                            name="scenario"
+                            label="Scenario"
+                            placeholder="Select Scenario"
+                            value={selectedScenario}
+                            options={scenarioOptions}
+                            onchange={handleScenarioChange}
+                            class="slds-m-bottom_small">
+                        </lightning-combobox>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-around_x-small slds-grid slds-grid_vertical-align-end">
+                        <lightning-button
+                            variant="brand"
+                            label="Generate Forecast"
+                            icon-name="utility:play"
+                            onclick={handleGenerate}
+                            class="slds-m-bottom_small">
+                        </lightning-button>
+                    </div>
+
+                </div>
+
+                <!-- Selection Summary Badges -->
+                <template if:true={hasSelections}>
+                    <div class="slds-m-top_small slds-grid slds-wrap slds-gutters_x-small">
+                        <template if:true={selectedBudget}>
+                            <div class="slds-col slds-shrink slds-m-right_x-small slds-m-bottom_x-small">
+                                <span class="slds-badge slds-badge_lightest">
+                                    <lightning-icon icon-name="utility:money" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                    Budget: {selectedBudgetLabel}
+                                </span>
+                            </div>
+                        </template>
+                        <template if:true={selectedDriver}>
+                            <div class="slds-col slds-shrink slds-m-right_x-small slds-m-bottom_x-small">
+                                <span class="slds-badge slds-badge_lightest">
+                                    <lightning-icon icon-name="utility:trending" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                    Driver: {selectedDriverLabel}
+                                </span>
+                            </div>
+                        </template>
+                        <template if:true={selectedScenario}>
+                            <div class="slds-col slds-shrink slds-m-right_x-small slds-m-bottom_x-small">
+                                <span class="slds-badge slds-badge_lightest">
+                                    <lightning-icon icon-name="utility:settings" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                    Scenario: {selectedScenarioLabel}
+                                </span>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+            </div>
+        </lightning-card>
+
+        <!-- ═══════════════════════════════════════════════
+             CARD 2 : 18-Month Forecast Data Table
+        ═══════════════════════════════════════════════ -->
+        <template if:true={showTable}>
+            <div class="slds-m-top_medium">
+                <lightning-card title="18-Month Forecast" icon-name="utility:table">
+
+                    <!-- Table Header Row -->
+                    <div slot="actions">
+                        <lightning-badge
+                            label={forecastLabel}
+                            class="slds-m-right_x-small">
+                        </lightning-badge>
+                    </div>
+
+                    <div class="slds-p-around_small">
+
+                        <!-- Loading Spinner -->
+                        <template if:true={isLoading}>
+                            <div class="slds-align_absolute-center slds-p-around_large">
+                                <lightning-spinner alternative-text="Generating forecast..." size="medium" variant="brand"></lightning-spinner>
+                            </div>
+                        </template>
+
+                        <!-- Data Table -->
+                        <template if:false={isLoading}>
+                            <div class="forecast-table-container">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped slds-table_fixed-layout">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <!-- Fixed Columns -->
+                                            <th class="slds-text-heading_label col-fixed col-version" scope="col">
+                                                <div class="slds-truncate" title="Version">Version</div>
+                                            </th>
+                                            <th class="slds-text-heading_label col-fixed col-budget" scope="col">
+                                                <div class="slds-truncate" title="Budget">Budget</div>
+                                            </th>
+                                            <th class="slds-text-heading_label col-fixed col-driver" scope="col">
+                                                <div class="slds-truncate" title="Driver">Driver</div>
+                                            </th>
+                                            <th class="slds-text-heading_label col-fixed col-scenario" scope="col">
+                                                <div class="slds-truncate" title="Scenario">Scenario</div>
+                                            </th>
+                                            <!-- Dynamic Month Columns -->
+                                            <template for:each={monthHeaders} for:item="month">
+                                                <th key={month.key} class="slds-text-heading_label col-month" scope="col">
+                                                    <div class="slds-truncate" title={month.label}>{month.label}</div>
+                                                </th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={forecastRows} for:item="row">
+                                            <tr key={row.id} class="slds-hint-parent">
+                                                <!-- Version -->
+                                                <td class="col-fixed col-version">
+                                                    <div class="slds-truncate">
+                                                        <span class={row.versionClass}>{row.version}</span>
+                                                    </div>
+                                                </td>
+                                                <!-- Budget -->
+                                                <td class="col-fixed col-budget">
+                                                    <div class="slds-truncate">{row.budget}</div>
+                                                </td>
+                                                <!-- Driver -->
+                                                <td class="col-fixed col-driver">
+                                                    <div class="slds-truncate">{row.driver}</div>
+                                                </td>
+                                                <!-- Scenario -->
+                                                <td class="col-fixed col-scenario">
+                                                    <div class="slds-truncate">{row.scenario}</div>
+                                                </td>
+                                                <!-- Month Values -->
+                                                <template for:each={row.months} for:item="m">
+                                                    <td key={m.key} class={m.cellClass}>
+                                                        <div class="slds-truncate" title={m.formatted}>{m.formatted}</div>
+                                                    </td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Footer Summary -->
+                            <div class="slds-m-top_small slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <div class="slds-box slds-box_x-small slds-theme_shade">
+                                        <div class="slds-grid slds-gutters slds-wrap">
+                                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_x-small">
+                                                <p class="slds-text-title slds-text-color_weak">Generated On</p>
+                                                <p class="slds-text-body_small slds-text-color_default">{generatedDate}</p>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_x-small">
+                                                <p class="slds-text-title slds-text-color_weak">Forecast Period</p>
+                                                <p class="slds-text-body_small slds-text-color_default">{forecastPeriod}</p>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_x-small">
+                                                <p class="slds-text-title slds-text-color_weak">Versions</p>
+                                                <p class="slds-text-body_small slds-text-color_default">{forecastRows.length}</p>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-p-around_x-small">
+                                                <p class="slds-text-title slds-text-color_weak">Driver Applied</p>
+                                                <p class="slds-text-body_small slds-text-color_default">{selectedDriverLabel}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </template>
+                    </div>
+                </lightning-card>
+            </div>
+        </template>
+
+    </div>
+</template>

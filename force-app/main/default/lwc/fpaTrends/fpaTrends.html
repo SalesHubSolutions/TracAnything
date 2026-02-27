@@ -1,0 +1,48 @@
+<template>
+    <div class="tr-wrapper">
+
+        <!-- ══════════════════════════════════════════
+             MAIN CARD
+        ══════════════════════════════════════════ -->
+        <div class="tr-card">
+
+            <!-- ── Card Header ── -->
+            <div class="slds-grid slds-grid_vertical-align-center tr-card-header">
+                <lightning-icon icon-name="utility:trending" size="x-small" class="tr-header-icon"></lightning-icon>
+                <span class="tr-card-title">Historical Trends &amp; Prior Year Comparison</span>
+            </div>
+
+            <!-- ── Period Toggle Pills ── -->
+            <div class="tr-pill-bar slds-m-bottom_medium">
+                <button class={monthlyClass}   data-period="monthly"   onclick={handlePeriodChange}>Monthly</button>
+                <button class={quarterlyClass} data-period="quarterly" onclick={handlePeriodChange}>Quarterly</button>
+                <button class={annualClass}    data-period="annual"    onclick={handlePeriodChange}>Annual</button>
+            </div>
+
+            <!-- ── Chart Canvas ── -->
+            <div class="tr-canvas-wrapper">
+                <canvas lwc:ref="chartCanvas" class="tr-canvas"></canvas>
+            </div>
+
+            <!-- ── Legend ── -->
+            <div class="slds-grid slds-grid_align-center tr-legend" style="gap:24px; flex-wrap:wrap; margin-top:14px;">
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:6px;">
+                    <span class="tr-legend-line" style="background:#9ca3af;"></span>
+                    <span class="tr-legend-dot"  style="background:#9ca3af; border-color:#9ca3af;"></span>
+                    <span class="tr-legend-label" style="color:#9ca3af;">FY 2024</span>
+                </div>
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:6px;">
+                    <span class="tr-legend-line" style="background:#2563eb;"></span>
+                    <span class="tr-legend-dot"  style="background:#2563eb; border-color:#2563eb;"></span>
+                    <span class="tr-legend-label" style="color:#2563eb;">FY 2025</span>
+                </div>
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:6px;">
+                    <span class="tr-legend-line" style="background:#10b981;"></span>
+                    <span class="tr-legend-dot"  style="background:#10b981; border-color:#10b981;"></span>
+                    <span class="tr-legend-label" style="color:#10b981;">FY 2026 (Actual)</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</template>

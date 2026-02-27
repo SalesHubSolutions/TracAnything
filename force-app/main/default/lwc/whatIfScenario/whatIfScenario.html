@@ -1,0 +1,201 @@
+<template>
+    <lightning-card title="What-If Scenario Analyzer" icon-name="utility:chart">
+        <div class="slds-p-around_medium">
+
+            <!-- SCENARIO SELECTOR -->
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="scenario-tabs">
+                        <template for:each={scenarios} for:item="sc">
+                            <button
+                                key={sc.id}
+                                class={sc.tabClass}
+                                onclick={handleScenarioSelect}
+                                data-id={sc.id}>
+                                {sc.label}
+                            </button>
+                        </template>
+                        <button class="scenario-tab scenario-tab--add" onclick={handleAddScenario}>
+                            + New Scenario
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN GRID: DRIVERS LEFT | RESULTS RIGHT -->
+            <div class="slds-grid slds-gutters">
+
+                <!-- LEFT: DRIVER INPUTS -->
+                <div class="slds-col slds-size_1-of-2">
+                    <div class="panel panel--drivers">
+                        <div class="panel__header">
+                            <span class="panel__title">🎛️ Driver Assumptions</span>
+                            <span class="panel__subtitle">{activeScenario.label}</span>
+                        </div>
+                        <div class="panel__body">
+
+                            <p class="section-label">Revenue Drivers</p>
+
+                            <div class="driver-row">
+                                <label>New Logos (per year)</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.newLogos}
+                                        data-field="newLogos" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                            <div class="driver-row">
+                                <label>Average Contract Value ($)</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.acv}
+                                        data-field="acv" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                            <div class="driver-row">
+                                <label>Annual Churn Rate (%)</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.churnRate}
+                                        data-field="churnRate" onchange={handleDriverChange} min="0" max="100" />
+                                </div>
+                            </div>
+
+                            <div class="driver-row">
+                                <label>Expansion Rate (%)</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.expansionRate}
+                                        data-field="expansionRate" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                            <div class="driver-row">
+                                <label>Beginning ARR ($)</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.beginningArr}
+                                        data-field="beginningArr" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                            <p class="section-label slds-m-top_small">Cost Drivers</p>
+
+                            <div class="driver-row">
+                                <label>Number of AEs</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.numAEs}
+                                        data-field="numAEs" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                            <div class="driver-row">
+                                <label>AE Annual Cost ($)</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.aeCost}
+                                        data-field="aeCost" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                            <div class="driver-row">
+                                <label>Other OpEx ($)</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.otherOpex}
+                                        data-field="otherOpex" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                            <div class="driver-row">
+                                <label>COGS % of Revenue</label>
+                                <div class="driver-input">
+                                    <input type="number" value={activeScenario.cogsPercent}
+                                        data-field="cogsPercent" onchange={handleDriverChange} />
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: RESULTS & KPIs -->
+                <div class="slds-col slds-size_1-of-2">
+
+                    <!-- KPI CARDS -->
+                    <div class="kpi-grid">
+                        <template for:each={kpiCards} for:item="kpi">
+                            <div key={kpi.label} class={kpi.cardClass}>
+                                <div class="kpi-label">{kpi.label}</div>
+                                <div class="kpi-value">{kpi.value}</div>
+                                <div class="kpi-delta">{kpi.delta}</div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- WATERFALL / INCOME STATEMENT -->
+                    <div class="panel panel--results slds-m-top_small">
+                        <div class="panel__header">
+                            <span class="panel__title">📊 Income Statement View</span>
+                        </div>
+                        <div class="panel__body">
+                            <template for:each={incomeStatement} for:item="line">
+                                <div key={line.label} class={line.rowClass}>
+                                    <span class="is-label">{line.label}</span>
+                                    <span class="is-value">{line.displayValue}</span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- SCENARIO COMPARISON TABLE -->
+                    <div class="panel panel--compare slds-m-top_small">
+                        <div class="panel__header">
+                            <span class="panel__title">📋 Scenario Comparison</span>
+                        </div>
+                        <div class="panel__body">
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric</th>
+                                        <template for:each={scenarios} for:item="sc">
+                                            <th key={sc.id}>{sc.label}</th>
+                                        </template>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={comparisonRows} for:item="row">
+                                        <tr key={row.label}>
+                                            <td class="row-label">{row.label}</td>
+                                            <template for:each={row.values} for:item="val">
+                                                <td key={val.id} class={val.cellClass}>{val.display}</td>
+                                            </template>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TRIGGER THRESHOLDS -->
+            <div class="panel panel--triggers slds-m-top_medium">
+                <div class="panel__header">
+                    <span class="panel__title">⚡ Decision Triggers</span>
+                    <span class="panel__subtitle">Actions to take if these thresholds are breached</span>
+                </div>
+                <div class="panel__body">
+                    <div class="slds-grid slds-gutters">
+                        <template for:each={triggers} for:item="trigger">
+                            <div key={trigger.metric} class="slds-col slds-size_1-of-3">
+                                <div class={trigger.cardClass}>
+                                    <div class="trigger-metric">{trigger.metric}</div>
+                                    <div class="trigger-status">{trigger.status}</div>
+                                    <div class="trigger-action">{trigger.action}</div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

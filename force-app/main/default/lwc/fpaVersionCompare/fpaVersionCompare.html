@@ -1,0 +1,99 @@
+<template>
+    <div class="vc-wrapper">
+        <div class="vc-card">
+
+            <!-- ══════════════════════════════════════════
+                 HEADER
+            ══════════════════════════════════════════ -->
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center vc-header">
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:10px;">
+                    <lightning-icon icon-name="utility:loop" size="x-small" class="vc-header-icon"></lightning-icon>
+                    <span class="vc-title">Version Comparison Analysis</span>
+                </div>
+                <!-- Version selector pills -->
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:6px;">
+                    <span class="vc-version-pill vc-version-pill_grey">{versionA.label}</span>
+                    <span class="vc-version-sep">—</span>
+                    <span class="vc-version-pill vc-version-pill_green">{versionB.label}</span>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════
+                 KPI SUMMARY ROW
+            ══════════════════════════════════════════ -->
+            <div class="vc-kpi-row slds-grid slds-wrap slds-m-bottom_medium">
+
+                <!-- v1 Total -->
+                <div class="vc-kpi-cell vc-kpi-cell_border">
+                    <div class="vc-kpi-label">{versionA.label} Total Budget</div>
+                    <div class="vc-kpi-value">{versionATotalLabel}</div>
+                </div>
+
+                <!-- v3 Total -->
+                <div class="vc-kpi-cell vc-kpi-cell_border">
+                    <div class="vc-kpi-label">{versionB.label} Total Budget</div>
+                    <div class="vc-kpi-value">{versionBTotalLabel}</div>
+                </div>
+
+                <!-- Total Change -->
+                <div class="vc-kpi-cell">
+                    <div class="vc-kpi-label">Total Change</div>
+                    <div class="vc-kpi-change">
+                        <lightning-icon icon-name="utility:trending_up" size="x-small" class="vc-trend-icon"></lightning-icon>
+                        <span class="vc-change-amount">{totalChangeLabel}</span>
+                    </div>
+                    <div class="vc-change-pct">{totalChangePctLabel}</div>
+                </div>
+
+            </div>
+
+            <!-- ══════════════════════════════════════════
+                 COMPARISON TABLE
+            ══════════════════════════════════════════ -->
+            <div class="vc-table-wrapper">
+                <table class="vc-table">
+                    <thead>
+                        <tr>
+                            <th class="vc-th vc-th-name">GL Account</th>
+                            <th class="vc-th vc-th-num">{versionA.shortLabel} Initial Draft</th>
+                            <th class="vc-th vc-th-num">v2 Revised</th>
+                            <th class="vc-th vc-th-num">{versionB.shortLabel} Final</th>
+                            <th class="vc-th vc-th-num">Change ({versionA.shortLabel}&#8212;{versionB.shortLabel})</th>
+                            <th class="vc-th vc-th-num">% Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={tableRows} for:item="row">
+                            <tr key={row.id} class="vc-row">
+                                <td class="vc-td vc-td-name">{row.glLabel}</td>
+                                <td class="vc-td vc-td-num vc-value">{row.v1Label}</td>
+                                <td class="vc-td vc-td-num vc-value">{row.v2Label}</td>
+                                <td class="vc-td vc-td-num vc-value">{row.v3Label}</td>
+                                <td class="vc-td vc-td-num">
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-end" style="gap:4px;">
+                                        <lightning-icon icon-name="utility:trending_up" size="xx-small" class="vc-row-trend-icon"></lightning-icon>
+                                        <span class="vc-change-cell">{row.changeLabel}</span>
+                                    </div>
+                                </td>
+                                <td class="vc-td vc-td-num">
+                                    <span class="vc-pct-badge">{row.pctLabel}</span>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ══════════════════════════════════════════
+                 KEY CHANGES SUMMARY
+            ══════════════════════════════════════════ -->
+            <div class="vc-summary-box slds-m-top_medium">
+                <div class="vc-summary-title">Key Changes Summary</div>
+                <template for:each={keySummaryPoints} for:item="point">
+                    <div key={point.id} class="vc-summary-bullet">• {point.text}</div>
+                </template>
+            </div>
+
+        </div>
+    </div>
+</template>

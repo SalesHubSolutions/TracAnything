@@ -1,0 +1,195 @@
+<template>
+    <lightning-card title="Forecast Driver Calculator" icon-name="custom:custom63">
+        
+        <!-- Loading Spinner -->
+        <!-- <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template> -->
+
+        <!-- Main Content -->
+        <!-- <template if:false={isLoading}> -->
+            <div class="slds-p-around_medium">
+                
+                <!-- Budget Selector -->
+                <div class="slds-m-bottom_large">
+                    <lightning-combobox
+                        name="budget"
+                        label="Select Budget"
+                        value={selectedBudgetId}
+                        placeholder="Choose a budget"
+                        options={budgetOptions}
+                        onchange={handleBudgetChange}
+                        required
+                    ></lightning-combobox>
+                </div>
+
+                <!-- Driver Controls -->
+                <template if:true={selectedBudgetId}>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        
+                        <!-- Left Column: Driver Inputs -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                            <div class="slds-box slds-box_small slds-theme_shade">
+                                <h3 class="slds-text-heading_small slds-m-bottom_medium">
+                                    <lightning-icon icon-name="utility:settings" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                    Adjust Driver Values
+                                </h3>
+                                
+                                <!-- Driver List -->
+                                <template for:each={drivers} for:item="driver">
+                                    <div key={driver.Id} class="slds-m-bottom_large">
+                                        <div class="slds-m-bottom_x-small">
+                                            <lightning-layout vertical-align="spread">
+                                                <lightning-layout-item flexibility="auto">
+                                                    <span class="slds-text-title_bold">{driver.Name}</span>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item>
+                                                    <span class="slds-text-title_bold slds-text-color_success">{driver.displayValue}%</span>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+                                            <div class="slds-text-body_small slds-text-color_weak">
+                                                Applies to: {driver.Applies_To__c}
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Slider -->
+                                        <lightning-slider
+                                            label={driver.Name}
+                                            value={driver.currentValue}
+                                            min="-10"
+                                            max="20"
+                                            step="0.5"
+                                            variant="label-hidden"
+                                            onchange={handleDriverChange}
+                                            data-id={driver.Id}
+                                        ></lightning-slider>
+                                    </div>
+                                </template>
+
+                                <!-- Reset Button -->
+                                <div class="slds-m-top_medium">
+                                    <lightning-button
+                                        label="Reset to Defaults"
+                                        icon-name="utility:refresh"
+                                        onclick={handleResetDrivers}
+                                        class="slds-m-right_x-small"
+                                    ></lightning-button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Impact Preview -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                            <div class="slds-box slds-box_small" style="background-color: #f3f3f3;">
+                                <h3 class="slds-text-heading_small slds-m-bottom_medium">
+                                    <lightning-icon icon-name="utility:preview" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                    Impact Preview
+                                </h3>
+                                
+                                <template if:true={summary}>
+                                    <!-- Before Values -->
+                                    <div class="slds-m-bottom_medium">
+                                        <div class="slds-text-title slds-m-bottom_x-small">Current Budget</div>
+                                        
+                                        <div class="metric-card slds-p-around_small slds-m-bottom_x-small" style="background-color: white; border-left: 4px solid #0176d3;">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-body_small slds-text-color_weak">Total Expenses</div>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                                    <div class="slds-text-heading_small">{formattedExpenses}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="metric-card slds-p-around_small slds-m-bottom_x-small" style="background-color: white; border-left: 4px solid #2e844a;">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-body_small slds-text-color_weak">Total Revenue</div>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                                    <div class="slds-text-heading_small">{formattedRevenue}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="metric-card slds-p-around_small" style="background-color: white; border-left: 4px solid #706e6b;">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <div class="slds-text-body_small slds-text-color_weak">Net Position</div>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                                    <div class="slds-text-heading_small">{formattedVariance}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Projected Change -->
+                                    <div class="slds-box slds-theme_success slds-m-top_medium">
+                                        <div class="slds-text-title slds-m-bottom_x-small">Projected Change</div>
+                                        <div class="slds-text-body_small">
+                                            When you apply these drivers, budget amounts will be recalculated based on your adjustments.
+                                        </div>
+                                        <div class="slds-text-heading_medium slds-m-top_x-small">
+                                            Ready to Apply
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apply Button -->
+                    <div class="slds-m-top_large slds-align_absolute-center">
+                        <lightning-button
+                            variant="brand"
+                            label="Apply Drivers to Budget"
+                            title="Recalculate all line items"
+                            icon-name="utility:refresh"
+                            onclick={handleApplyDrivers}
+                            class="slds-m-right_x-small"
+                            disabled={isApplying}
+                        ></lightning-button>
+                        <template if:true={isApplying}>
+                            <lightning-spinner alternative-text="Applying drivers" size="small"></lightning-spinner>
+                        </template>
+                    </div>
+
+                    <!-- Success Message -->
+                    <template if:true={showSuccess}>
+                        <div class="slds-m-top_medium">
+                            <div class="slds-notify slds-notify_alert slds-theme_success" role="alert">
+                                <span class="slds-assistive-text">success</span>
+                                <lightning-icon icon-name="utility:success" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                                <h2>
+                                    Drivers applied successfully! All budget line items have been recalculated.
+                                </h2>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Info Box -->
+                    <div class="slds-m-top_large">
+                        <div class="slds-box slds-theme_info">
+                            <div class="slds-media slds-media_center">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <p class="slds-text-body_small">
+                                        <strong>How it works:</strong> Adjust the driver percentages using the sliders above. 
+                                        When you're ready, click "Apply Drivers to Budget" to recalculate all monthly amounts 
+                                        across all budget line items based on your driver assumptions.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+        <!-- </template> -->
+
+    </lightning-card>
+</template>

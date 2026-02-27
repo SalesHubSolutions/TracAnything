@@ -1,0 +1,127 @@
+<template>
+    <div class="con-wrapper">
+
+        <!-- ══════════════════════════════════════════
+             MAIN CARD
+        ══════════════════════════════════════════ -->
+        <div class="con-card">
+
+            <!-- ── Card Header ── -->
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center con-card-header">
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:10px;">
+                    <lightning-icon icon-name="utility:layers" size="small" class="con-header-icon"></lightning-icon>
+                    <span class="con-card-title">Consolidated P&amp;L View</span>
+                </div>
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:10px;">
+                    <span class="con-grouped-badge">Grouped by: {groupByLabel}</span>
+                    <button class="con-export-btn" onclick={handleExport}>
+                        Export Consolidation
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── View Toggle Pills ── -->
+            <div class="con-view-toggle slds-m-bottom_medium">
+                <button class={tableViewClass} onclick={handleTableView}>Table View</button>
+                <button class={chartViewClass} onclick={handleChartView}>Chart View</button>
+            </div>
+
+            <!-- ════════════════════════════════════
+                 TABLE VIEW
+            ════════════════════════════════════ -->
+            <template if:true={isTableView}>
+                <div class="con-table-wrapper">
+                    <table class="con-table">
+                        <thead>
+                            <tr>
+                                <th class="con-th con-th-name">Cost Center / Group</th>
+                                <th class="con-th con-th-num">Revenue</th>
+                                <th class="con-th con-th-num">Expenses</th>
+                                <th class="con-th con-th-num">Profit</th>
+                                <th class="con-th con-th-num">Margin %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={groups} for:item="grp">
+                                <!-- Group Header Row -->
+                                <tr key={grp.id} class="con-row con-row_group" data-id={grp.id} onclick={handleToggleGroup}>
+                                    <td class="con-td con-td-name">
+                                        <div class="slds-grid slds-grid_vertical-align-center" style="gap:8px;">
+                                            <lightning-icon
+                                                icon-name={grp.chevronIcon}
+                                                size="xx-small"
+                                                class="con-chevron">
+                                            </lightning-icon>
+                                            <span class="con-group-name">{grp.name}</span>
+                                            <template for:each={grp.badges} for:item="badge">
+                                                <span key={badge} class="con-badge">{badge}</span>
+                                            </template>
+                                        </div>
+                                    </td>
+                                    <td class="con-td con-td-num con-value">{grp.revenueLabel}</td>
+                                    <td class="con-td con-td-num con-value">{grp.expensesLabel}</td>
+                                    <td class="con-td con-td-num">
+                                        <span class={grp.profitClass}>{grp.profitLabel}</span>
+                                    </td>
+                                    <td class="con-td con-td-num con-value">{grp.marginLabel}</td>
+                                </tr>
+
+                                <!-- Child Rows (expanded) -->
+                                <template if:true={grp.expanded}>
+                                    <template for:each={grp.children} for:item="child">
+                                        <tr key={child.id} class="con-row con-row_child">
+                                            <td class="con-td con-td-name">
+                                                <div class="slds-grid slds-grid_vertical-align-center" style="gap:8px; padding-left:28px;">
+                                                    <span class="con-child-name">{child.name}</span>
+                                                    <template for:each={child.badges} for:item="b">
+                                                        <span key={b} class="con-badge con-badge_sm">{b}</span>
+                                                    </template>
+                                                </div>
+                                            </td>
+                                            <td class="con-td con-td-num con-child-value">{child.revenueLabel}</td>
+                                            <td class="con-td con-td-num con-child-value">{child.expensesLabel}</td>
+                                            <td class="con-td con-td-num">
+                                                <span class={child.profitClass}>{child.profitLabel}</span>
+                                            </td>
+                                            <td class="con-td con-td-num con-child-value">{child.marginLabel}</td>
+                                        </tr>
+                                    </template>
+                                </template>
+                            </template>
+
+                            <!-- Total Row -->
+                            <tr class="con-row con-row_total">
+                                <td class="con-td con-td-name con-total-label">Total</td>
+                                <td class="con-td con-td-num con-total-value">{totals.revenueLabel}</td>
+                                <td class="con-td con-td-num con-total-value">{totals.expensesLabel}</td>
+                                <td class="con-td con-td-num">
+                                    <span class={totals.profitClass}>{totals.profitLabel}</span>
+                                </td>
+                                <td class="con-td con-td-num con-total-value">{totals.marginLabel}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+            <!-- ════════════════════════════════════
+                 CHART VIEW
+            ════════════════════════════════════ -->
+            <template if:true={isChartView}>
+                <div class="con-chart-area">
+                    <canvas lwc:ref="chartCanvas" class="con-canvas"></canvas>
+                </div>
+                <!-- Chart Legend -->
+                <div class="slds-grid slds-grid_align-center" style="gap:20px; margin-top:12px; flex-wrap:wrap;">
+                    <template for:each={chartLegend} for:item="item">
+                        <div key={item.id} class="slds-grid slds-grid_vertical-align-center" style="gap:5px;">
+                            <span class="con-legend-dot" style={item.dotStyle}></span>
+                            <span class="con-legend-label">{item.label}</span>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+        </div>
+    </div>
+</template>

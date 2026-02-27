@@ -1,0 +1,283 @@
+<template>
+    <div class="slds-p-around_medium" style="background:#f3f3f3; min-height:100vh;">
+
+        <!-- ══════════════════════════════════════════
+             HEADER
+        ══════════════════════════════════════════ -->
+        <div class="slds-grid slds-grid_align-spread slds-wrap slds-m-bottom_medium slds-align_absolute-left">
+            <div>
+                <h1 class="slds-text-heading_large slds-text-color_default" style="font-weight:700;">
+                    FP&amp;A Budgeting &amp; Forecasting System 
+                </h1>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                    Enterprise Budget Planning with Accounting Seed Integration
+                </p>
+            </div>
+            <div class="slds-grid slds-grid_vertical-align-right slds-wrap" style="gap:10px; margin-top:6px;">
+                <div style="width:140px;">
+                    <lightning-combobox name="period" label="" value={selectedPeriod} placeholder="Select Period"
+                        options={periodOptions} onchange={handlePeriodChange} variant="label-hidden">
+                    </lightning-combobox>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             COST CENTER BAR
+        ══════════════════════════════════════════ -->
+        <div class="slds-box slds-box_x-small slds-theme_default slds-m-bottom_medium"
+            style="border-radius:8px; padding:12px 16px;">
+            <div class="slds-grid slds-grid_vertical-align-center slds-wrap" style="gap:12px;">
+                <lightning-icon icon-name="utility:company" size="x-small"
+                    class="slds-m-right_xx-small slds-text-color_weak">
+                </lightning-icon>
+                <span class="slds-badge slds-badge_lightest"
+                    style="font-weight:700; font-size:13px; background:#f0f0f0; border:1px solid #ddd; padding:4px 12px;">
+                    {selectedCostCenterCode}
+                </span>
+                <div style="width:300px;">
+                    <lightning-combobox name="costCenter" label="" value={selectedCostCenter}
+                        placeholder="Select Cost Center" options={costCenterOptions} onchange={handleCostCenterChange}
+                        variant="label-hidden">
+                    </lightning-combobox>
+                </div>
+                <span class="slds-badge"
+                    style="background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; font-size:12px;">
+                    SubType1: {selectedSubType1}
+                </span>
+                <span class="slds-badge"
+                    style="background:#e3f2fd; color:#1565c0; border:1px solid #90caf9; font-size:12px;">
+                    SubType2: {selectedSubType2}
+                </span>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             KPI CARDS
+        ══════════════════════════════════════════ -->
+        <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_medium">
+            <template for:each={kpiCards} for:item="card">
+                <div key={card.id}
+                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                    <div class="slds-box slds-theme_default"
+                        style="border-radius:10px; padding:18px; border:1px solid #e8e8e8;">
+                        <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                            <span class="slds-text-body_small slds-text-color_weak"
+                                style="font-weight:500;">{card.label}</span>
+                            <lightning-icon icon-name={card.icon} size="x-small"
+                                class="slds-text-color_weak"></lightning-icon>
+                        </div>
+                        <p style="font-size:28px; font-weight:700; line-height:1; margin:0 0 8px 0;">{card.value}</p>
+                        <div class="slds-grid slds-grid_vertical-align-center" style="gap:4px;">
+                            <lightning-icon icon-name="utility:arrowup" size="xx-small"
+                                style="color:#2e7d32;"></lightning-icon>
+                            <span class="slds-text-body_small" style="color:#2e7d32; font-weight:600;">
+                                {card.change} vs last period
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             FULL WIDTH TABSET  –  Pill Style
+        ══════════════════════════════════════════ -->
+
+        <!--
+            The wrapping div uses the "pill-tabset" class.
+            The CSS block below overrides lightning-tabset's scoped styles
+            using :host-context or deep selectors in the component's CSS file.
+            Because LWC scopes styles, place these overrides in the component's
+            CSS file (fpaBudgeting.css) using the patterns shown in the
+            <style> comment below. The classes here are used as hooks.
+        -->
+        <div class="slds-card pill-tabset-wrapper" style="border-radius:10px; overflow:hidden;">
+            <lightning-tabset variant="scoped" active-tab-value="budgetEntry" class="pill-tabset">
+
+                <!-- ── Budget Entry ── -->
+                <lightning-tab label="Budget Entry" value="budgetEntry">
+                    <div class="slds-p-around_medium">
+                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start slds-wrap slds-m-bottom_small"
+                            style="gap:10px;">
+                            <div>
+                                <h2 class="slds-text-heading_small slds-m-bottom_xx-small" style="font-weight:700;">
+                                    Budget Data Entry - {selectedCostCenterName}
+                                </h2>
+                                <p class="slds-text-body_small slds-text-color_weak">
+                                    Enter or adjust budget amounts by GL account
+                                </p>
+                            </div>
+                            <div class="slds-grid slds-grid_vertical-align-center" style="gap:8px; flex-wrap:wrap;">
+                                <label class="slds-button slds-button_neutral slds-button_small" for="excelImport"
+                                    style="cursor:pointer;">
+                                    <lightning-icon icon-name="utility:upload" size="xx-small"
+                                        class="slds-m-right_xx-small"></lightning-icon>
+                                    Import Excel
+                                </label>
+                                <input type="file" id="excelImport" accept=".xlsx,.xls,.csv"
+                                    onchange={handleImportExcel} style="display:none;" />
+                                <button class="slds-button slds-button_neutral slds-button_small" onclick={exportData}>
+                                    <lightning-icon icon-name="utility:download" size="xx-small"
+                                        class="slds-m-right_xx-small"></lightning-icon>
+                                    Export
+                                </button>
+                                <button class="slds-button slds-button_brand slds-button_small" onclick={saveChanges}>
+                                    <lightning-icon icon-name="utility:save" size="xx-small"
+                                        class="slds-m-right_xx-small"></lightning-icon>
+                                    Save Changes
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table
+                                class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout slds-table_striped budget-table">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col" class="slds-text-title_caps col-frozen col-glcode">
+                                            <div class="slds-truncate" title="GL Code">GL Code</div>
+                                        </th>
+                                        <th scope="col" class="slds-text-title_caps col-frozen col-account">
+                                            <div class="slds-truncate" title="Account Name">Account Name</div>
+                                        </th>
+                                        <th scope="col" class="slds-text-title_caps col-amount">
+                                            <div class="slds-truncate" title="FY24 Actual">FY24 Actual</div>
+                                        </th>
+                                        <th scope="col" class="slds-text-title_caps col-amount">
+                                            <div class="slds-truncate" title="FY25 Actual">FY25 Actual</div>
+                                        </th>
+                                        <th scope="col" class="slds-text-title_caps col-autofill">
+                                            <div class="slds-truncate" title="Auto-fill">Auto-fill</div>
+                                        </th>
+                                        <template for:each={periodColumns} for:item="col">
+                                            <th key={col} scope="col" class="slds-text-title_caps col-period">
+                                                <div class="slds-truncate" title={col}>{col}</div>
+                                            </th>
+                                        </template>
+                                        <th scope="col" class="slds-text-title_caps col-total">
+                                            <div class="slds-truncate" title="Total">Total</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={budgetRows} for:item="row">
+                                        <tr key={row.glCode} class="slds-hint-parent">
+                                            <td class="col-frozen col-glcode">
+                                                <div class="slds-truncate"
+                                                    style="font-weight:600; color:#555; font-size:13px;">
+                                                    {row.glCode}
+                                                </div>
+                                            </td>
+                                            <td class="col-frozen col-account">
+                                                <div class="slds-truncate slds-text-body_regular"
+                                                    style="font-weight:600;">
+                                                    {row.accountName}
+                                                </div>
+                                                <span class="slds-badge slds-m-top_xx-small"
+                                                    style="font-size:10px; background:#607d8b; color:#fff; border:none;">
+                                                    {row.category}
+                                                </span>
+                                            </td>
+                                            <td class="col-amount">
+                                                <div class="slds-truncate slds-text-body_small">{row.fy24Actual}</div>
+                                            </td>
+                                            <td class="col-amount">
+                                                <div class="slds-truncate slds-text-body_small">{row.fy25Actual}</div>
+                                            </td>
+                                            <td class="col-autofill">
+                                                <div class="slds-grid slds-grid_align-center" style="gap:4px;">
+                                                    <button
+                                                        class="slds-button slds-button_icon slds-button_icon-border-filled slds-button_icon-xx-small"
+                                                        title="Apply Trend" data-id={row.glCode} onclick={applyTrend}>
+                                                        <lightning-icon icon-name="utility:trending_up"
+                                                            size="xx-small"></lightning-icon>
+                                                    </button>
+                                                    <button
+                                                        class="slds-button slds-button_icon slds-button_icon-border-filled slds-button_icon-xx-small"
+                                                        title="Calculator" data-id={row.glCode}
+                                                        onclick={openCalculator}>
+                                                        <lightning-icon icon-name="utility:table"
+                                                            size="xx-small"></lightning-icon>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                            <template for:each={row.monthlyValues} for:item="mv">
+                                                <td key={mv.month} class="col-period-cell">
+                                                    <input type="text" class="slds-input month-input" value={mv.value}
+                                                        data-glcode={row.glCode} data-month={mv.month}
+                                                        onchange={handleCellChange} placeholder="—" />
+                                                </td>
+                                            </template>
+                                            <td class="col-total col-total-cell">
+                                                <div class="slds-truncate" style="font-weight:700; color:#181818;">
+                                                    {row.total}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </lightning-tab>
+
+                <!-- ── Drivers ── -->
+                <lightning-tab label="Drivers" value="drivers">
+                    <c-fpa-drivers cost-center-code={selectedCostCenterCode} cost-center-name={selectedCostCenterName}
+                        fiscal-year={FISCAL_YEAR} onshowtoast={handleChildToast} onapplydrivers={handleApplyDrivers}
+                        ondriverschanged={handleDriversChanged} onimportsalesforce={handleImportSalesforce}>
+                    </c-fpa-drivers>
+                </lightning-tab>
+
+                <!-- ── Rolling Forecast ── -->
+                <lightning-tab label="Rolling Forecast" value="rollingForecast">
+                    <c-fparollingforecast cost-center-code={selectedCostCenterCode}
+                        cost-center-name={selectedCostCenterName} fiscal-year={FISCAL_YEAR}
+                        onshowtoast={handleChildToast}>
+                    </c-fparollingforecast>
+                </lightning-tab>
+
+                <!-- ── Scenarios ── -->
+                <lightning-tab label="Scenarios" value="scenarios">
+                    <c-fpa-scenarios cost-center-code={selectedCostCenterCode} cost-center-name={selectedCostCenterName}
+                        fiscal-year={FISCAL_YEAR} onshowtoast={handleChildToast}></c-fpa-scenarios>
+                </lightning-tab>
+
+                <!-- ── Consolidation ── -->
+                <lightning-tab label="Consolidation" value="consolidation">
+                    <c-fpa-consolidation cost-center-code={selectedCostCenterCode}
+                        cost-center-name={selectedCostCenterName} fiscal-year={FISCAL_YEAR}
+                        onshowtoast={handleChildToast}>
+                    </c-fpa-consolidation>
+                </lightning-tab>
+
+                <!-- ── Trends ── -->
+                <lightning-tab label="Trends" value="trends">
+                    <c-fpa-trends cost-center-code={selectedCostCenterCode} cost-center-name={selectedCostCenterName}
+                        fiscal-year={FISCAL_YEAR} onshowtoast={handleChildToast}></c-fpa-trends>
+                </lightning-tab>
+
+                <!-- ── Version Compare ── -->
+                <lightning-tab label="Version Compare" value="versionCompare">
+                    <c-fpa-version-compare cost-center-code={selectedCostCenterCode}
+                        cost-center-name={selectedCostCenterName} fiscal-year={FISCAL_YEAR}
+                        onshowtoast={handleChildToast}></c-fpa-version-compare>
+                </lightning-tab>
+
+            </lightning-tabset>
+        </div>
+
+        <!-- Toast -->
+        <template if:true={showToast}>
+            <div class="fpa-toast" style={toastStyle}>
+                <div class="slds-grid slds-grid_vertical-align-center" style="gap:10px;">
+                    <lightning-icon icon-name={toastIcon} size="small"
+                        style="filter:brightness(10); flex-shrink:0;"></lightning-icon>
+                    <span style="color:#fff; font-weight:500; font-size:13px;">{toastMessage}</span>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>
