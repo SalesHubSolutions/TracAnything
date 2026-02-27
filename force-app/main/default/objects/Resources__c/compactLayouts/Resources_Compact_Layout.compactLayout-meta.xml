@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resources_Compact_Layout</fullName>
+    <fields>Resource_Id__c</fields>
+    <fields>First_Name__c</fields>
+    <fields>Last_Name__c</fields>
+    <fields>Employee_Id__c</fields>
+    <fields>Availability__c</fields>
+    <fields>Available_Date__c</fields>
+    <fields>Rate__c</fields>
+    <fields>Resource_Manager__c</fields>
+    <label>Resources Compact Layout</label>
+</CompactLayout>

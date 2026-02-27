@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sensitivity_Factor__c</fullName>
+    <description>Adjustment factor for What-If Analysis</description>
+    <inlineHelpText>Adjustment factor for What-If Analysis</inlineHelpText>
+    <label>Sensitivity Factor</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

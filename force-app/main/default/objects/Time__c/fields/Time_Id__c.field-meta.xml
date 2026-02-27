@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_Id__c</fullName>
+    <description>Time Id</description>
+    <displayFormat>T - {00000}</displayFormat>
+    <externalId>false</externalId>
+    <inlineHelpText>Time Id</inlineHelpText>
+    <label>Time Id</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>AutoNumber</type>
+</CustomField>

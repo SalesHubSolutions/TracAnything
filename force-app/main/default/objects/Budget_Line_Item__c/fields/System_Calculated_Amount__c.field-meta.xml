@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>System_Calculated_Amount__c</fullName>
+    <formula>IF(
+    AND(
+        Is_Calculated__c,
+        NOT(ISBLANK(Driver__c))
+    ),
+
+    IF(
+        TEXT(Driver__r.Driver_Type__c) = &apos;Inflation Rate&apos;,
+
+        Base_Amount__c* (1 + (Driver__r.Value__c/ 100)),
+
+        IF(
+            TEXT(Driver__r.Driver_Type__c) = &apos;Volume&apos;,
+
+            Base_Amount__c* Driver__r.Value__c,
+
+            Amount__c
+        )
+    ),
+
+    Amount__c
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>System Calculated Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

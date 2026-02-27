@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resource_Availability_and_Allocation</fullName>
+    <active>true</active>
+    <description>Resourced can&apos;t be assign in project if the resource availability (date) and allocation doesn’t match with project requirements</description>
+    <errorConditionFormula>Allocation_Start__c &lt; Available_Date__c</errorConditionFormula>
+    <errorMessage>Resource Availability is Not matching with Project Requirements.</errorMessage>
+</ValidationRule>

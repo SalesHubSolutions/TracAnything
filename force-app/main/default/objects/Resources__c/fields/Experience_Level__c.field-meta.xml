@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Experience_Level__c</fullName>
+    <description>Beginner - 1-2 years
+Intermediate - 2-5 years
+Experienced -  5 + years</description>
+    <inlineHelpText>Beginner - 1-2 years
+Intermediate - 2-5 years
+Experienced -  5 + years</inlineHelpText>
+    <label>Experience Level</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Beginner</fullName>
+                <default>false</default>
+                <label>Beginner</label>
+            </value>
+            <value>
+                <fullName>Intermediate</fullName>
+                <default>false</default>
+                <label>Intermediate</label>
+            </value>
+            <value>
+                <fullName>Experienced</fullName>
+                <default>false</default>
+                <label>Experienced</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

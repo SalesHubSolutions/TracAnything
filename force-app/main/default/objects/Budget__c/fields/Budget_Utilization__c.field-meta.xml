@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Budget_Utilization__c</fullName>
+    <description>Budget Utilization</description>
+    <formula>IF(Approved_Amount__c &gt; 0, 
+   (Total_Amount__c / Approved_Amount__c), 
+   0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Budget Utilization</inlineHelpText>
+    <label>Budget Utilization</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

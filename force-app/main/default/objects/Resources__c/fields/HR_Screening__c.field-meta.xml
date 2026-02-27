@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HR_Screening__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>HR Screening</description>
+    <inlineHelpText>HR Screening</inlineHelpText>
+    <label>HR Screening</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

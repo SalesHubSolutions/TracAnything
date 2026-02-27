@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allocate_Finish_Date_in_Range</fullName>
+    <active>true</active>
+    <description>Allocation Finish Date must be greater than Allocation Start Date</description>
+    <errorConditionFormula>Allocation_Start__c &gt;  Allocation_Finish__c</errorConditionFormula>
+    <errorDisplayField>Allocation_Finish__c</errorDisplayField>
+    <errorMessage>Allocation Finish Date must be greater than Allocation Start Date</errorMessage>
+</ValidationRule>

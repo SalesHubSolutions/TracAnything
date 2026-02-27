@@ -1,41 +1,131 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>BudgetCalculationController</members>
+    <types>
 		<members>BudgetController</members>
-		<members>BudgetForecastService</members>
 		<members>BudgetLineItemController</members>
-		<members>BudgetRunService</members>
 		<members>BudgetService</members>
 		<members>BudgetUploadController</members>
 		<members>ControlPadController</members>
+		<members>FPNA_DashboardController</members>
+		<members>FPNA_DataGenerator</members>
 		<members>FpaDashboardController</members>
+		<members>NewProgramModalController</members>
+		<members>NewProjectModalController</members>
+		<members>NewRolePageController</members>
 		<members>PayrollInputController</members>
-		<members>ProjectManagerController</members>
-		<members>SalesHub_BudgetRunService</members>
+		<members>SamplePLService</members>
+		<members>SkillController</members>
+		<members>TeamController</members>
 		<name>ApexClass</name>
 	</types>
-	<types>
+		<types>
+		<members>Actual__c</members>
+		<members>Budget_Line_Item__c</members>
+		<members>Budget_Version__c</members>
+		<members>Budget__c</members>
+		<members>Cost_Center__c</members>
+		<members>Driver_Value__c</members>
+		<members>Driver__c</members>
+		<members>Financial_Summary__c</members>
+		<members>Forecast_Line_Item__c</members>
+		<members>Forecast__c</members>
+		<members>GL_Account__c</members>
+		<members>PL_Line__c</members>
+		<members>P_L_Record__c</members>
+		<members>Payroll_Record__c</members>
+		<members>Resources__c</members>
+		<members>Scenario__c</members>
+		<members>Team__c</members>
+		<members>TimeSheet__c</members>
+		<members>Time__c</members>
+		<members>Version_Comparison__c</members>
+		<name>CustomObject</name>
+	</types>
+    <types>
+		<members>Actual__c</members>
+		<members>Budget_Dashboard</members>
+		<members>Budget_Demo</members>
+		<members>Budget_Line_Item__c</members>
+		<members>Budget_Management</members>
+		<members>Budget_Version_Compare</members>
+		<members>Budget_Version__c</members>
+		<members>Budget__c</members>
+		<members>Cost_Center__c</members>
+		<members>Driver__c</members>
+		<members>FY2026_Budget_Workspace</members>
+		<members>Forecast_Line_Item__c</members>
+		<members>Forecast__c</members>
+		<members>GL_Account__c</members>
+		<members>Mission_Control</members>
+		<members>P_L_View</members>
+		<members>PayrollInput</members>
+		<members>Payroll_Record__c</members>
+		<members>Resources__c</members>
+		<members>Scenario__c</members>
+		<members>TimeSheet__c</members>
+		<members>Time__c</members>
+		<members>Version_Comparison__c</members>
+		<name>CustomTab</name>
+	</types>
+    <types>
 		<members>budgetCsvUploader</members>
 		<members>budgetDashboard</members>
+		<members>budgetLineItemViewer</members>
 		<members>budgetScenarioModeling</members>
 		<members>budgetVersionComparison</members>
+		<members>fpnaDashboard</members>
 		<members>managementPad</members>
 		<members>missionControlConsole</members>
 		<members>newProgramModal</members>
 		<members>newProjectModal</members>
+		<members>newRolePage</members>
 		<members>newSkillModal</members>
 		<members>newTeamModal</members>
 		<members>payrollInput</members>
 		<members>plSheet</members>
 		<members>progressPad</members>
 		<members>reportFilter</members>
-		<members>timesheetCalendar</members>
+		<members>samplePLViewer</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<types>
+		<members>Budget_Dashboard</members>
+		<members>Budget_Demo</members>
+		<members>Budget_Version_Compare</members>
+		<members>FY2026_Budget_Workspace</members>
+		<members>Mission_Control</members>
+		<members>P_L_View</members>
+		<members>PayrollInput</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Actual__c-Actual Layout</members>
+		<members>Budget_Line_Item__c-Budget Line Item Layout</members>
+		<members>Budget_Version__c-Budget Version Layout</members>
+		<members>Budget__c-Budget Layout</members>
+		<members>Cost_Center__c-Cost Center Layout</members>
+		<members>Driver_Value__c-Driver Value Layout</members>
+		<members>Driver__c-Driver Layout</members>
+		<members>Financial_Summary__c-Financial Summary Layout</members>
+		<members>Forecast_Line_Item__c-Forecast Line Item Layout</members>
+		<members>Forecast__c-Forecast Layout</members>
+		<members>GL_Account__c-GL Account Layout</members>
+		<members>PL_Line__c-PL Line Layout</members>
+		<members>P_L_Record__c-P%26L Record Layout</members>
+		<members>PayrollForecast__c-Payroll Forecast Layout</members>
+		<members>Payroll_Record__c-Payroll Record Layout</members>
+		<members>Resources__c-PM Layout</members>
+		<members>Role__c-Role Layout</members>
+		<members>Scenario__c-Scenario Layout</members>
+		<members>Team__c-Team Layout</members>
+		<members>TimeSheet__c-TimeSheet Layout</members>
+		<members>Time__c-Time Layout</members>
+		<members>Version_Comparison__c-Version Comparison Layout</members>
+		<name>Layout</name>
+	</types>
+    <types>
 		<members>BarChart</members>
 		<name>StaticResource</name>
 	</types>
-	<version>65.0</version>
+    <version>65.0</version>
 </Package>
